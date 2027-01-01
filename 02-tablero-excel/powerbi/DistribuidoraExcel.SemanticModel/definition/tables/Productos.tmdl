@@ -1,0 +1,59 @@
+table Productos
+	lineageTag: 035f73e1-ff37-5ccc-94ea-4087d0d91e92
+
+	column 'cod_producto'
+		dataType: string
+		isHidden
+		lineageTag: a1172bb5-63b8-50b6-93c4-8ce9d9907a10
+		summarizeBy: none
+		sourceColumn: cod_producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'producto'
+		dataType: string
+		lineageTag: d34660ea-7d46-5fb1-a564-54adf15b902e
+		summarizeBy: none
+		sourceColumn: producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'categoria'
+		dataType: string
+		lineageTag: 020cf79a-69a1-5aeb-8af7-8ad61448c282
+		summarizeBy: none
+		sourceColumn: categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'unidad'
+		dataType: string
+		lineageTag: 833f0c22-988f-5acc-ac32-7a6fe7ff9c85
+		summarizeBy: none
+		sourceColumn: unidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'es_top_quiebre'
+		dataType: boolean
+		lineageTag: eb47e586-fb4d-5331-b079-fd63230e4ab8
+		summarizeBy: none
+		sourceColumn: es_top_quiebre
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Productos = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents(RutaPlanilla), null, true),
+				    Hoja = Origen{[Item = "Productos", Kind = "Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars = true]),
+				    Columnas = Table.SelectColumns(Encabezados, {"cod_producto", "producto", "categoria", "unidad", "es_top_quiebre"}),
+				    Normalizadas = Table.TransformColumns(Columnas, {{"es_top_quiebre", each _ = "SI", type logical}}),
+				    Tipos = Table.TransformColumnTypes(Normalizadas, {{"cod_producto", type text}, {"producto", type text}, {"categoria", type text}, {"unidad", type text}, {"es_top_quiebre", type logical}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

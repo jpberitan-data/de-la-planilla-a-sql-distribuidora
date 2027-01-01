@@ -1,0 +1,76 @@
+table Calendario
+	dataCategory: Time
+	lineageTag: 97b17f5b-c2de-58f3-a1e8-86c410497a1c
+
+	column 'Date'
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: cde99054-9ba9-5005-a79a-17360e3c3891
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Año'
+		dataType: int64
+		lineageTag: eb4d81ba-04c4-5621-a257-67cbe6bbe6b3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Año]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AñoMesNum'
+		dataType: int64
+		isHidden
+		lineageTag: f9749d27-f781-5d79-979d-be23ec027303
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [AñoMesNum]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mes'
+		dataType: string
+		lineageTag: 1994b070-6d04-57b3-a826-8ce653a48ce9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes]
+		sortByColumn: 'AñoMesNum'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DiaNum'
+		dataType: int64
+		isHidden
+		lineageTag: ff5f8931-fcda-579d-8e77-d31b39b4cebb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DiaNum]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Día'
+		dataType: string
+		lineageTag: af1d3b65-fe3b-5c17-b368-025546e3b2f7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Día]
+		sortByColumn: 'DiaNum'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario = calculated
+		mode: import
+		source =
+				ADDCOLUMNS (
+				    CALENDAR ( DATE ( 2025, 1, 1 ), DATE ( 2025, 12, 31 ) ),
+				    "Año", YEAR ( [Date] ),
+				    "AñoMesNum", YEAR ( [Date] ) * 100 + MONTH ( [Date] ),
+				    "Mes", SWITCH ( MONTH ( [Date] ), 1, "ene", 2, "feb", 3, "mar", 4, "abr", 5, "may", 6, "jun", 7, "jul", 8, "ago", 9, "sep", 10, "oct", 11, "nov", 12, "dic" ) & " " & RIGHT ( YEAR ( [Date] ), 2 ),
+				    "DiaNum", WEEKDAY ( [Date], 2 ),
+				    "Día", SWITCH ( WEEKDAY ( [Date], 2 ), 1, "lunes", 2, "martes", 3, "miércoles", 4, "jueves", 5, "viernes", 6, "sábado", 7, "domingo" )
+				)
+

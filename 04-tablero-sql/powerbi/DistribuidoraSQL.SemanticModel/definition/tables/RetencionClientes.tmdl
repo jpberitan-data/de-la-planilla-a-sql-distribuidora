@@ -1,0 +1,130 @@
+table RetencionClientes
+	lineageTag: 896bcf8b-88c0-566c-a923-8024373a71f6
+
+	column 'anio'
+		dataType: int64
+		lineageTag: eac25187-9109-5f71-af31-94e8bf77da11
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'cod_cliente'
+		dataType: string
+		isHidden
+		lineageTag: 6c625b15-8896-5130-b8d4-3ccae57b8e25
+		summarizeBy: none
+		sourceColumn: cod_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'nombre_cliente'
+		dataType: string
+		lineageTag: bb5bf0dd-b008-5567-8e18-6c55ea828703
+		summarizeBy: none
+		sourceColumn: nombre_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'zona'
+		dataType: string
+		lineageTag: 72b27e95-cfcf-5560-b6fe-8f5d07e00248
+		summarizeBy: none
+		sourceColumn: zona
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'deposito_principal'
+		dataType: string
+		lineageTag: 028add83-e928-52cf-8514-f7920d4114f6
+		summarizeBy: none
+		sourceColumn: deposito_principal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'pedidos_anio'
+		dataType: int64
+		lineageTag: 3353a978-228f-5317-baf1-20209e115fb4
+		summarizeBy: none
+		sourceColumn: pedidos_anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'parciales_anio'
+		dataType: int64
+		lineageTag: 16426439-c07e-5eb7-a0f8-a75833a52d0b
+		summarizeBy: none
+		sourceColumn: parciales_anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'tramo_parciales'
+		dataType: string
+		lineageTag: 4e9261a8-ae9e-50f7-a605-7787d9c4ccf2
+		summarizeBy: none
+		sourceColumn: tramo_parciales
+		sortByColumn: 'orden_tramo'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'orden_tramo'
+		dataType: int64
+		isHidden
+		lineageTag: aac12e5f-5596-56ad-982b-beb1f1e27dcd
+		summarizeBy: none
+		sourceColumn: orden_tramo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fecha_evento'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 5b6d8c69-949f-541c-b41e-1205b02af5e1
+		summarizeBy: none
+		sourceColumn: fecha_evento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'evaluable_45d'
+		dataType: boolean
+		isHidden
+		lineageTag: 1e8c3fa0-3cce-5bc1-af85-63f3a5725b4a
+		summarizeBy: none
+		sourceColumn: evaluable_45d
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'reordeno_45d'
+		dataType: boolean
+		isHidden
+		lineageTag: eae7cb33-8a19-5b3a-ae04-7e3b4cf5cc14
+		summarizeBy: none
+		sourceColumn: reordeno_45d
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'dejo_de_pedir_45d'
+		dataType: boolean
+		isHidden
+		lineageTag: 5f4df30f-f791-55ce-8da9-a33856c9e88a
+		summarizeBy: none
+		sourceColumn: dejo_de_pedir_45d
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RetencionClientes = m
+		mode: import
+		source =
+				let
+				    Origen = GoogleBigQuery.Database([BillingProject = Proyecto]),
+				    Base = Origen{[Name = Proyecto]}[Data],
+				    Esquema = Base{[Name = "distribuidora", Kind = "Schema"]}[Data],
+				    Tabla = Esquema{[Name = "retencion_clientes", Kind = "Table"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"anio", "cod_cliente", "nombre_cliente", "zona", "deposito_principal", "pedidos_anio", "parciales_anio", "tramo_parciales", "orden_tramo", "fecha_evento", "evaluable_45d", "reordeno_45d", "dejo_de_pedir_45d"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"anio", Int64.Type}, {"cod_cliente", type text}, {"nombre_cliente", type text}, {"zona", type text}, {"deposito_principal", type text}, {"pedidos_anio", Int64.Type}, {"parciales_anio", Int64.Type}, {"tramo_parciales", type text}, {"orden_tramo", Int64.Type}, {"fecha_evento", type date}, {"evaluable_45d", type logical}, {"reordeno_45d", type logical}, {"dejo_de_pedir_45d", type logical}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

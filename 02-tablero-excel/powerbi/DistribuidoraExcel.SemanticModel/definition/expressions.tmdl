@@ -1,0 +1,7 @@
+expression RutaPlanilla = "C:\Datos\Distribuidora_HornoSur_2025.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 9a95836e-e8fd-5e39-b39f-84c725636a9b
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Text
+

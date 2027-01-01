@@ -1,0 +1,59 @@
+table Productos
+	lineageTag: 74faadbf-8f21-5a1b-addd-61c9b62aea15
+
+	column 'cod_producto'
+		dataType: string
+		isHidden
+		lineageTag: 4488305c-a688-562d-8624-17b52f8c173f
+		summarizeBy: none
+		sourceColumn: cod_producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'producto'
+		dataType: string
+		lineageTag: e8a129ed-c3c4-56bb-810b-57b215ad2d7e
+		summarizeBy: none
+		sourceColumn: producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'categoria'
+		dataType: string
+		lineageTag: a79e347c-0ad0-5bf6-9e91-4a71b138a474
+		summarizeBy: none
+		sourceColumn: categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'unidad'
+		dataType: string
+		lineageTag: 52a50690-c08f-5c8e-8e29-2f0127490106
+		summarizeBy: none
+		sourceColumn: unidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'es_top_quiebre'
+		dataType: boolean
+		lineageTag: 2a94a1fe-1e66-56cd-b264-c8bae2fdb2d8
+		summarizeBy: none
+		sourceColumn: es_top_quiebre
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Productos = m
+		mode: import
+		source =
+				let
+				    Origen = GoogleBigQuery.Database([BillingProject = Proyecto]),
+				    Base = Origen{[Name = Proyecto]}[Data],
+				    Esquema = Base{[Name = "distribuidora", Kind = "Schema"]}[Data],
+				    Tabla = Esquema{[Name = "productos", Kind = "Table"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"cod_producto", "producto", "categoria", "unidad", "es_top_quiebre"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"cod_producto", type text}, {"producto", type text}, {"categoria", type text}, {"unidad", type text}, {"es_top_quiebre", type logical}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

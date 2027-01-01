@@ -1,0 +1,14 @@
+vista,anio,deposito,segmento,pedidos,clientes_evaluables,clientes_abandonan,venta,margen_comercial,margen_comercial_pct,costo_redespacho,queda,queda_pct,pedidos_post_15,post_15_fuera_regla,post_15_fuera_regla_pct,entregas_parciales,otif_pct,tasa_abandono_45d_pct
+Desempeño vendedor,2025,Montevideo,Martín Sosa,980,48,0,10823830.00,2476586.00,22.88,100240.00,1947326.00,17.99,322,159,49.38,142,80.71,0.00
+Desempeño vendedor,2025,Montevideo,Lucía Ferreyra,769,53,0,8075130.00,1847469.10,22.88,68520.00,1441929.10,17.86,213,120,56.34,99,84.53,0.00
+Desempeño vendedor,2026,Montevideo,Lucía Ferreyra,2145,125,0,30977450.69,7059734.37,22.79,54730.00,6022204.37,19.44,608,47,7.73,79,92.91,0.00
+Desempeño vendedor,2026,Montevideo,Martín Sosa,2077,128,0,30161317.89,6867116.71,22.77,70140.00,5804256.71,19.24,574,30,5.23,93,92.06,0.00
+Desempeño vendedor,2026,Montevideo,Diego Acosta,1836,129,0,26143536.80,5953543.52,22.77,47320.00,5067243.52,19.38,454,25,5.51,67,93.41,0.00
+Desempeño vendedor,2026,Canelones,Nicolás Peralta,2119,95,0,30867792.24,7018664.44,22.74,237360.00,5756124.44,18.65,1070,445,41.59,329,80.37,0.00
+Desempeño vendedor,2026,Canelones,Sofía Méndez,1756,88,0,25662315.52,5852421.86,22.81,133620.00,4763921.86,18.56,464,170,36.64,160,87.36,0.00
+Retención clientes 45d,2025,Todos,0 parciales,390,8,0,0.00,0.00,0.00,0.00,0.00,0.00,0,0,0.00,0,0.00,0.00
+Retención clientes 45d,2025,Todos,1 parcial,396,8,0,0.00,0.00,0.00,0.00,0.00,0.00,0,0,0.00,8,0.00,0.00
+Retención clientes 45d,2025,Todos,2 o más parciales,963,44,29,0.00,0.00,0.00,0.00,0.00,0.00,0,0,0.00,233,0.00,65.91
+Retención clientes 45d,2026,Todos,0 parciales,2365,40,2,0.00,0.00,0.00,0.00,0.00,0.00,0,0,0.00,0,0.00,5.00
+Retención clientes 45d,2026,Todos,1 parcial,1452,23,0,0.00,0.00,0.00,0.00,0.00,0.00,0,0,0.00,25,0.00,0.00
+Retención clientes 45d,2026,Todos,2 o más parciales,6116,148,72,0.00,0.00,0.00,0.00,0.00,0.00,0,0,0.00,703,0.00,48.65

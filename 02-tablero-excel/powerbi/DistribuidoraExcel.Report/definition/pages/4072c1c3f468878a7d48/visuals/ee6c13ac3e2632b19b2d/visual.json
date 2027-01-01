@@ -1,0 +1,141 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "ee6c13ac3e2632b19b2d",
+  "position": {
+    "x": 868,
+    "y": 496,
+    "z": 19,
+    "width": 378,
+    "height": 204,
+    "tabOrder": 19
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Impacto comercial de las parciales",
+                    "textStyle": {
+                      "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontSize": "12pt",
+                      "color": "#C7AB6E",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "En 2025 (relación creada en los datos): con 0 parciales, 0 de 8 clientes dejó de pedir >45 días; con 1 parcial, 0 de 8.",
+                    "textStyle": {
+                      "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontSize": "10pt",
+                      "color": "#FFFAF4"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Con 2 o más entregas parciales, 29 de 44 clientes dejaron de pedir >45 días (65,9%).",
+                    "textStyle": {
+                      "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontSize": "10pt",
+                      "color": "#FFFAF4"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Cumplir el corte de las 15:00 protege la continuidad de recompra, no solo el costo del viaje.",
+                    "textStyle": {
+                      "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontSize": "10pt",
+                      "color": "#FFFAF4"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Impacto comercial de las parciales En 2025 (relación creada en los datos): con 0 parciales, 0 de 8 clientes dejó de pedir >45 días; con 1 parcial, 0 de 8. Con 2 o más entregas parciales, 29 de 44 clientes dejaron de pedir >45 días (65,9%). Cumplir el corte de las 15:00 protege la continuidad de recompra, no solo el costo del viaje.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

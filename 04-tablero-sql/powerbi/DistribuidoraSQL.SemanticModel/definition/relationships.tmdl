@@ -1,0 +1,28 @@
+relationship 6cf638bb-9a06-5f1d-b07f-a66ac4dd8753
+	fromColumn: Pedidos.fecha_pedido
+	toColumn: Calendario.Date
+
+relationship de573b48-5d81-54f6-8182-43a7cb6e9019
+	fromColumn: Pedidos.cod_cliente
+	toColumn: Clientes.cod_cliente
+
+relationship ae3068e3-13c0-529e-a4c6-aa884e3c1728
+	fromColumn: Pedidos.deposito
+	toColumn: Depositos.deposito
+
+relationship b3e8069e-b390-5f2e-8348-b0ac036ea12d
+	fromColumn: LineasVenta.fecha_pedido
+	toColumn: Calendario.Date
+
+relationship aa83d1df-1541-560e-99c5-209470302ff1
+	fromColumn: LineasVenta.cod_producto
+	toColumn: Productos.cod_producto
+
+relationship d4c881a8-fc0c-5e0b-b47c-cee2cfbb55b9
+	fromColumn: RetencionClientes.deposito_principal
+	toColumn: Depositos.deposito
+
+relationship 8c1b9fd7-74fa-5e59-b3b5-d90587cba5e1
+	fromColumn: MejoraContinua.deposito
+	toColumn: Depositos.deposito
+

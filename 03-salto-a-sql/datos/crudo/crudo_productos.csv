@@ -1,0 +1,19 @@
+cod_producto,producto,categoria,unidad,es_top_quiebre
+P01,Harina 000 bolsa 25 kg,Harinas,Bolsa 25 kg,SI
+P02,Harina 0000 bolsa 25 kg,Harinas,Bolsa 25 kg,SI
+P03, Aceite de girasol bidón 5 L ,Grasas y aceites,Bidón 5 L,NO
+P04,Grasa bovina caja 10 kg,Grasas y aceites,Caja 10 kg,NO
+P05,Margarina hojaldre 10 kg,Grasas y aceites ,Caja 10 kg,SI
+P06,Levadura fresca caja 5 kg,Fermentos y aditivos,Caja 5 kg,SI
+P07,Sal fina bolsa 25 kg,Básicos,Bolsa 25 kg,NO
+P08,Azúcar bolsa 25 kg,Básicos,Bolsa 25 kg,NO
+P09,Salsa de tomate lata 5 kg,Pizzería,Lata 5 kg,NO
+P10, Mozzarella barra 4 kg ,Lácteos y rellenos,Barra 4 kg,SI
+P11,Mejorador panario 1 kg,Fermentos y aditivos,Paquete 1 kg,NO
+P12,Dulce de leche repostero 10 kg,Lácteos y rellenos,Balde 10 kg,NO
+P13,Cajas de pizza x100,Envases,Paquete x100,NO
+P14,Bolsas papel kraft x500,Envases,Paquete x500,NO
+P15,Bandejas cartón x100,Envases,Paquete x100,NO
+P16,Film industrial rollo,Envases,Rollo,NO
+P01,Harina 000 bolsa 25 kg,Harinas,Bolsa 25 kg,SI
+PRUEBA-01,Producto de prueba carga,Pruebas,Unidad,NO

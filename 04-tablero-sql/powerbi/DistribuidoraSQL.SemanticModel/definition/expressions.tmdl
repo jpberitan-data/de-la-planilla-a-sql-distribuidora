@@ -1,0 +1,7 @@
+expression Proyecto = "tu-proyecto" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 5a52ea49-71a4-506b-9390-52bd5fb20640
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Text
+

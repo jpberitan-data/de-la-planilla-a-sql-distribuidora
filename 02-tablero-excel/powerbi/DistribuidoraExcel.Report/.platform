@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "DistribuidoraExcel"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "53b7c27e-c5aa-5eb1-9b6d-d4936607efe6"
+  }
+}

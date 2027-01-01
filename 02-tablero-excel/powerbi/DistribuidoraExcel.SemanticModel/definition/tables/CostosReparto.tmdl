@@ -1,0 +1,51 @@
+table CostosReparto
+	lineageTag: 9cffed90-80d5-5cb6-90de-cfa921a1323d
+
+	column 'zona'
+		dataType: string
+		lineageTag: c959bd3f-0bc9-5569-b7d5-76d2a1075a13
+		summarizeBy: none
+		sourceColumn: zona
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'flete_base'
+		dataType: double
+		lineageTag: 44907005-92fd-5f5e-bc94-bbe7ed6518af
+		summarizeBy: none
+		sourceColumn: flete_base
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'recargo_rearmado'
+		dataType: double
+		lineageTag: 73d0fd63-9d6b-52a0-a302-5b0638f9f37f
+		summarizeBy: none
+		sourceColumn: recargo_rearmado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'costo_redespacho'
+		dataType: double
+		lineageTag: 9a5f774d-90d8-5322-a7c4-9ca9ffc86758
+		summarizeBy: none
+		sourceColumn: costo_redespacho
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CostosReparto = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents(RutaPlanilla), null, true),
+				    Hoja = Origen{[Item = "Costos_Reparto", Kind = "Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars = true]),
+				    Columnas = Table.SelectColumns(Encabezados, {"zona", "flete_base", "recargo_rearmado"}),
+				    Numericas = Table.TransformColumnTypes(Columnas, {{"flete_base", type number}, {"recargo_rearmado", type number}}),
+				    ConRedespacho = Table.AddColumn(Numericas, "costo_redespacho", each [flete_base] + [recargo_rearmado], type number),
+				    Tipos = Table.TransformColumnTypes(ConRedespacho, {{"zona", type text}, {"flete_base", type number}, {"recargo_rearmado", type number}, {"costo_redespacho", type number}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

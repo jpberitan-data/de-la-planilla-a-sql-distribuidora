@@ -1,0 +1,20 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-UY
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+ref table Pedidos
+ref table LineasVenta
+ref table Productos
+ref table Clientes
+ref table CostosReparto
+ref table RetencionClientes
+ref table MejoraContinua
+ref table Calendario
+ref table Depositos
+ref table Simulador
+ref table Medidas
+

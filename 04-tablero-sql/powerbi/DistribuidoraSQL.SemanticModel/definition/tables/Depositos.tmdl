@@ -1,0 +1,27 @@
+table Depositos
+	lineageTag: 1d1a6c99-65f7-5a5e-aba5-f3e1ee0d064a
+
+	column 'deposito'
+		dataType: string
+		lineageTag: 84bc57ea-a982-5e83-b44c-d7330f45062a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [deposito]
+		sortByColumn: 'Valor'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor'
+		dataType: int64
+		isHidden
+		lineageTag: a0ae4be1-7356-51c0-b48c-6dd96e13748a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Valor]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Depositos = calculated
+		mode: import
+		source = DATATABLE ( "deposito", STRING, "Valor", INTEGER, { { "Montevideo", 1 }, { "Canelones", 2 } } )
+

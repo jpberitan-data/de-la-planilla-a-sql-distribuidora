@@ -1,0 +1,10 @@
+bloque,detalle,filas_crudas,filas_limpias,filas_descartadas,descartes_prueba,descartes_duplicado,tasa_descarte_pct,depositos,clientes_activos,lineas_venta,lineas_promedio_mes,remitos,notas_credito,listas_precios
+Escala operativa,2025,1749,1749,0,0,0,0.00,1,60,4541,378.42,2025,0,1
+Escala operativa,2026,9933,9933,0,0,0,0.00,2,220,32183,2681.92,10776,163,12
+Auditoría crudos y descartes,crudo_productos,18,16,2,1,1,11.11,0,0,0,0.00,0,0,0
+Auditoría crudos y descartes,crudo_precios_mensuales,218,208,10,2,8,4.59,0,0,0,0.00,0,0,0
+Auditoría crudos y descartes,crudo_clientes,230,220,10,2,8,4.35,0,0,0,0.00,0,0,0
+Auditoría crudos y descartes,crudo_costos_despacho,4,3,1,0,1,25.00,0,0,0,0.00,0,0,0
+Auditoría crudos y descartes,crudo_pedidos,36972,36724,248,10,238,0.67,0,0,0,0.00,0,0,0
+Auditoría crudos y descartes,crudo_remitos,12929,12801,128,2,126,0.99,0,0,0,0.00,0,0,0
+Auditoría crudos y descartes,crudo_notas_credito,177,163,14,2,12,7.91,0,0,0,0.00,0,0,0

@@ -1,0 +1,253 @@
+table Pedidos
+	lineageTag: 0cc94cc5-25dd-523f-b7b9-5c066ebed24e
+
+	column 'nro_pedido'
+		dataType: string
+		isHidden
+		lineageTag: 3680a719-342b-5b2b-b503-ae6ab5f443fd
+		summarizeBy: none
+		sourceColumn: nro_pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fecha_pedido'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: eab43304-a985-51c1-8599-a7cdcabd7311
+		summarizeBy: none
+		sourceColumn: fecha_pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'mes'
+		dataType: string
+		isHidden
+		lineageTag: d5efe90d-d79d-5297-9cf5-a910d6b89d80
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'etapa_lean'
+		dataType: string
+		lineageTag: 44ac1932-fa00-512c-8f30-d8fb77214e0d
+		summarizeBy: none
+		sourceColumn: etapa_lean
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'hora_pedido'
+		dataType: string
+		isHidden
+		lineageTag: 7c2ba180-600b-50e5-9130-41d25921ce2d
+		summarizeBy: none
+		sourceColumn: hora_pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'post_15'
+		dataType: boolean
+		isHidden
+		lineageTag: c6c3bb11-06ac-5f0e-977c-07a294cb5817
+		summarizeBy: none
+		sourceColumn: post_15
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'post_15_fuera_regla'
+		dataType: boolean
+		isHidden
+		lineageTag: 47e7af35-4b90-5d09-af85-af13d2ed883f
+		summarizeBy: none
+		sourceColumn: post_15_fuera_regla
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'franja_15'
+		dataType: string
+		lineageTag: b6687c92-992d-5da3-a71e-f7cc446e5379
+		summarizeBy: none
+		sourceColumn: franja_15
+		sortByColumn: 'orden_franja'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'orden_franja'
+		dataType: int64
+		isHidden
+		lineageTag: f75b8cf3-f725-5eec-a7d8-84ba91e04e46
+		summarizeBy: none
+		sourceColumn: orden_franja
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fecha_prometida'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: e452cc3c-fe79-5c0e-b506-f51e63dfbaa2
+		summarizeBy: none
+		sourceColumn: fecha_prometida
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fecha_entrega_final'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: f1f3740e-be6b-5d26-bf1f-dc921326c7f5
+		summarizeBy: none
+		sourceColumn: fecha_entrega_final
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'deposito'
+		dataType: string
+		lineageTag: 3aa67d50-23a9-5532-a72b-d77a0fe9b08d
+		summarizeBy: none
+		sourceColumn: deposito
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'zona'
+		dataType: string
+		lineageTag: 2564dfa1-7981-53ab-b829-f17936ec40a2
+		summarizeBy: none
+		sourceColumn: zona
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'vendedor'
+		dataType: string
+		lineageTag: 54679128-9b7d-5fdb-a2d5-d2482dcb58e8
+		summarizeBy: none
+		sourceColumn: vendedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'cod_cliente'
+		dataType: string
+		isHidden
+		lineageTag: d7308cbb-56c6-50e8-bbe3-5454efc350f8
+		summarizeBy: none
+		sourceColumn: cod_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'remitos'
+		dataType: int64
+		isHidden
+		lineageTag: b21d20db-54a5-5f37-8b19-fc211eb655ba
+		summarizeBy: none
+		sourceColumn: remitos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'es_parcial'
+		dataType: boolean
+		isHidden
+		lineageTag: 859acd73-ee3c-5f74-b18c-6c5b473209f8
+		summarizeBy: none
+		sourceColumn: es_parcial
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'sin_faltante_definitivo'
+		dataType: boolean
+		isHidden
+		lineageTag: 001cbde2-4924-553e-b942-e745ca61c82f
+		summarizeBy: none
+		sourceColumn: sin_faltante_definitivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'motivo_parcial'
+		dataType: string
+		lineageTag: 21733510-5c24-58fd-9ee1-df495b97a150
+		summarizeBy: none
+		sourceColumn: motivo_parcial
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'es_otif'
+		dataType: boolean
+		isHidden
+		lineageTag: a738ac61-e9a8-5058-a144-3ea84498471c
+		summarizeBy: none
+		sourceColumn: es_otif
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'venta'
+		dataType: double
+		isHidden
+		lineageTag: 267a6d21-06b0-5583-aa76-03bef2fe6b09
+		summarizeBy: none
+		sourceColumn: venta
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'costo'
+		dataType: double
+		isHidden
+		lineageTag: 57085eab-5713-5102-b7af-a95c4fbf997c
+		summarizeBy: none
+		sourceColumn: costo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'margen_comercial'
+		dataType: double
+		isHidden
+		lineageTag: 9ab8046c-bc57-5c0a-83f0-d46f22e97860
+		summarizeBy: none
+		sourceColumn: margen_comercial
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'flete_base'
+		dataType: double
+		isHidden
+		lineageTag: 99d57781-25c5-5fb3-8b24-5c4c9eb84b6f
+		summarizeBy: none
+		sourceColumn: flete_base
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'costo_redespacho'
+		dataType: double
+		isHidden
+		lineageTag: 42ce3d8c-68a1-572a-81c1-13875c25e795
+		summarizeBy: none
+		sourceColumn: costo_redespacho
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'queda'
+		dataType: double
+		isHidden
+		lineageTag: f545bee9-5a4e-5d87-b346-ca74bb183060
+		summarizeBy: none
+		sourceColumn: queda
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Pedidos = m
+		mode: import
+		source =
+				let
+				    Origen = GoogleBigQuery.Database([BillingProject = Proyecto]),
+				    Base = Origen{[Name = Proyecto]}[Data],
+				    Esquema = Base{[Name = "distribuidora", Kind = "Schema"]}[Data],
+				    Tabla = Esquema{[Name = "pedidos", Kind = "Table"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"nro_pedido", "fecha_pedido", "mes", "etapa_lean", "hora_pedido", "post_15", "post_15_fuera_regla", "fecha_prometida", "fecha_entrega_final", "deposito", "zona", "vendedor", "cod_cliente", "remitos", "es_parcial", "sin_faltante_definitivo", "motivo_parcial", "es_otif", "venta", "costo", "margen_comercial", "flete_base", "costo_redespacho", "queda"}),
+				    Normalizadas = Table.TransformColumns(Columnas, {{"motivo_parcial", each if _ = null then "" else Text.From(_), type text}}),
+				    ConFranja = Table.AddColumn(Normalizadas, "franja_15", each if not [post_15] then "Antes de las 15:00 (24 h)" else if [post_15_fuera_regla] then "Post-15:00 fuera de regla (24 h)" else "Post-15:00 en regla (48 h)", type text),
+				    ConOrdenFranja = Table.AddColumn(ConFranja, "orden_franja", each if not [post_15] then 1 else if [post_15_fuera_regla] then 2 else 3, Int64.Type),
+				    Tipos = Table.TransformColumnTypes(ConOrdenFranja, {{"nro_pedido", type text}, {"fecha_pedido", type date}, {"mes", type text}, {"etapa_lean", type text}, {"hora_pedido", type text}, {"post_15", type logical}, {"post_15_fuera_regla", type logical}, {"franja_15", type text}, {"orden_franja", Int64.Type}, {"fecha_prometida", type date}, {"fecha_entrega_final", type date}, {"deposito", type text}, {"zona", type text}, {"vendedor", type text}, {"cod_cliente", type text}, {"remitos", Int64.Type}, {"es_parcial", type logical}, {"sin_faltante_definitivo", type logical}, {"motivo_parcial", type text}, {"es_otif", type logical}, {"venta", type number}, {"costo", type number}, {"margen_comercial", type number}, {"flete_base", type number}, {"costo_redespacho", type number}, {"queda", type number}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

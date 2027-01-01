@@ -1,0 +1,27 @@
+table Simulador
+	lineageTag: 8951add5-e482-54fe-ad86-19e4b02944a7
+
+	column 'Reducción parciales'
+		dataType: string
+		lineageTag: 1d95ca3c-5984-57ca-8d5b-1c181b254de9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Reducción parciales]
+		sortByColumn: 'Valor'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor'
+		dataType: int64
+		isHidden
+		lineageTag: 0fb8b37a-8fc7-5cf7-b933-8e7b9b8ac4a3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Valor]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Simulador = calculated
+		mode: import
+		source = DATATABLE ( "Reducción parciales", STRING, "Valor", INTEGER, { { "25 de cada 100", 25 }, { "50 de cada 100", 50 }, { "75 de cada 100", 75 } } )
+

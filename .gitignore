@@ -1,0 +1,7 @@
+.superpowers/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

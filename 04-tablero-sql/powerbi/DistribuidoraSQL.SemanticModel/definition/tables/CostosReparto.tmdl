@@ -1,0 +1,50 @@
+table CostosReparto
+	lineageTag: 84242525-498f-51cc-aa3b-606f1d8897bc
+
+	column 'zona'
+		dataType: string
+		lineageTag: 741cb491-0a6c-5434-9d07-d0826af0add7
+		summarizeBy: none
+		sourceColumn: zona
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'flete_base'
+		dataType: double
+		lineageTag: e24f5216-543b-55f6-bf32-4906eb4c0898
+		summarizeBy: none
+		sourceColumn: flete_base
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'recargo_rearmado'
+		dataType: double
+		lineageTag: 2bc1be4a-59c4-558b-a6f2-ac9a282beb4e
+		summarizeBy: none
+		sourceColumn: recargo_rearmado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'costo_redespacho'
+		dataType: double
+		lineageTag: 661d2d60-9aff-5631-b578-fad6ae7cb282
+		summarizeBy: none
+		sourceColumn: costo_redespacho
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CostosReparto = m
+		mode: import
+		source =
+				let
+				    Origen = GoogleBigQuery.Database([BillingProject = Proyecto]),
+				    Base = Origen{[Name = Proyecto]}[Data],
+				    Esquema = Base{[Name = "distribuidora", Kind = "Schema"]}[Data],
+				    Tabla = Esquema{[Name = "costos_despacho", Kind = "Table"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"zona", "flete_base", "recargo_rearmado", "costo_redespacho"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"zona", type text}, {"flete_base", type number}, {"recargo_rearmado", type number}, {"costo_redespacho", type number}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

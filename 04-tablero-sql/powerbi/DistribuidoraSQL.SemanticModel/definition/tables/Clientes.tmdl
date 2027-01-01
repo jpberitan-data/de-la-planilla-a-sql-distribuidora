@@ -1,0 +1,68 @@
+table Clientes
+	lineageTag: ab053490-6a5d-5bc4-91e6-32e87c21439f
+
+	column 'cod_cliente'
+		dataType: string
+		isHidden
+		lineageTag: e1a71f4c-46e5-5d82-a3ff-20d0252dcfd1
+		summarizeBy: none
+		sourceColumn: cod_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'nombre_cliente'
+		dataType: string
+		lineageTag: 5c23bb3f-7939-5cdb-bf81-0c22dce634f1
+		summarizeBy: none
+		sourceColumn: nombre_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'rubro'
+		dataType: string
+		lineageTag: 1a6fae15-1f07-5f17-aed2-1440758281cf
+		summarizeBy: none
+		sourceColumn: rubro
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'zona'
+		dataType: string
+		lineageTag: 28af0cb2-38d0-523c-935a-a88e043171c7
+		summarizeBy: none
+		sourceColumn: zona
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fecha_alta'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f9915545-3d28-5de1-922c-9fe3058fa1b9
+		summarizeBy: none
+		sourceColumn: fecha_alta
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'anio_alta'
+		dataType: int64
+		lineageTag: f3469ef8-3baa-5e50-8333-5319cae84db2
+		summarizeBy: none
+		sourceColumn: anio_alta
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Clientes = m
+		mode: import
+		source =
+				let
+				    Origen = GoogleBigQuery.Database([BillingProject = Proyecto]),
+				    Base = Origen{[Name = Proyecto]}[Data],
+				    Esquema = Base{[Name = "distribuidora", Kind = "Schema"]}[Data],
+				    Tabla = Esquema{[Name = "clientes", Kind = "Table"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"cod_cliente", "nombre_cliente", "rubro", "zona", "fecha_alta", "anio_alta"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"cod_cliente", type text}, {"nombre_cliente", type text}, {"rubro", type text}, {"zona", type text}, {"fecha_alta", type date}, {"anio_alta", Int64.Type}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

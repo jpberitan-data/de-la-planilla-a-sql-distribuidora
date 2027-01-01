@@ -1,0 +1,13 @@
+seccion,control,valor_sql,valor_referencia,diferencia,estado
+Conciliación Año 1 (Excel vs SQL),Venta 2025 ($ UYU),18898960.00,18898960.00,0.00,OK
+Conciliación Año 1 (Excel vs SQL),Costo 2025 ($ UYU),14574904.90,14574904.90,0.00,OK
+Conciliación Año 1 (Excel vs SQL),Margen comercial 2025 ($ UYU),4324055.10,4324055.10,0.00,OK
+Conciliación Año 1 (Excel vs SQL),Flete base 2025 ($ UYU),766040.00,766040.00,0.00,OK
+Conciliación Año 1 (Excel vs SQL),Costo de re-despacho 2025 ($ UYU),168760.00,168760.00,0.00,OK
+Conciliación Año 1 (Excel vs SQL),Queda 2025 ($ UYU),3389255.10,3389255.10,0.00,OK
+Conciliación Año 1 (Excel vs SQL),Pedidos 2025,1749,1749,0,OK
+Conciliación Año 1 (Excel vs SQL),Líneas de detalle 2025,4541,4541,0,OK
+Conciliación Año 1 (Excel vs SQL),Pedidos OTIF 2025,1441,1441,0,OK
+Conciliación Año 1 (Excel vs SQL),Entregas parciales 2025,241,241,0,OK
+Conciliación Año 1 (Excel vs SQL),Pedidos post-15:00 fuera de regla 2025,279,279,0,OK
+Integridad global (24 meses),Errores de integridad y conservación,0,0,0,OK

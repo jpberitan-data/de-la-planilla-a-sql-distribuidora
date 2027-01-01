@@ -1,0 +1,231 @@
+cod_cliente,nombre_cliente,rubro,zona,fecha_alta
+CLI-001, Masa Madre La Blanqueada,Panadería,Montevideo,2024-07-30
+CLI-002,Bollería Carrasco Norte,Panadería y Confitería,Montevideo,2024-09-21
+CLI-003,Masa Madre Cerro,Panadería,Montevideo,2024-12-30
+CLI-004,Masa Madre Atahualpa,Panadería,Montevideo,2024-11-12
+CLI-004,Masa Madre Atahualpa,Panadería,Montevideo,2024-11-12
+CLI-005,Confitería Costa Azul,Panadería y Confitería,Área Metropolitana,2024-10-15
+CLI-006,Pizzería Mercado Modelo,Pizzería,Montevideo,24/12/2024
+CLI-007,Confitería Punta Rieles,Panadería y Confitería,Montevideo,2024-10-28
+CLI-008,Confitería Malvín,Panadería y Confitería,Montevideo,2024-10-01
+CLI-009,Bollería Unión,Panadería y Confitería,Montevideo,2024-07-30
+CLI-010,La Espiga Brazo Oriental,Panadería,Montevideo,2024-07-15
+CLI-011,Trigo y Leña Bella Vista,Pizzería,Montevideo,2024-10-21
+CLI-012,Trigo y Leña Punta Gorda,Pizzería,Montevideo,2024-11-02
+CLI-013,Pizzería Ituzaingó,Pizzería,Montevideo,2024-11-18
+CLI-014,Bollería Paso de la Arena,Panadería y Confitería,MONTEVIDEO,2024-07-19
+CLI-015,Bollería Cordón,Panadería y Confitería,Montevideo,2024-11-11
+CLI-016,Trigo y Leña Tres Cruces,Pizzería,Montevideo,2024-09-21
+CLI-017,Panificadora Palermo,Panadería,Montevideo,2024-07-16
+CLI-018,Pizzería La Teja,Pizzería,Montevideo,2024-12-06
+CLI-019,Pizzería Castillos,Pizzería,Interior,2024-12-24
+CLI-019,Pizzería Castillos,Pizzería,Interior,2024-12-24
+CLI-020,Confitería Maldonado,Panadería y Confitería,Interior,2024-09-09
+CLI-021,La Espiga Bolívar,Panadería,Montevideo ,2024-07-31
+CLI-022,Panadería Barrio Sur,Panadería,Montevideo,2024-10-10
+CLI-023,Trigo y Leña Playa Pascual,Pizzería,Área Metropolitana,2024-12-11
+CLI-024,La Espiga Santa Lucía,Panadería,Área Metropolitana,2024-11-23
+CLI-025,Bollería Jacinto Vera,Panadería y Confitería,Montevideo,2024-09-09
+CLI-026,Pizzería y Fainá Goes,Pizzería,Montevideo,2024-11-28
+CLI-027,Horno Malvín Norte,Panadería,Montevideo,2024-09-11
+CLI-028,Pizzería y Fainá La Comercial,Pizzería,Montevideo,2024-11-18
+CLI-029,Panificadora Conciliación,Panadería,Montevideo,2024-10-24
+CLI-030, Panadería San Bautista,Panadería,Área Metropolitana,2024-12-09
+CLI-031,Horno La Paz,Panadería,Área Metropolitana,2024-07-18
+CLI-032,Panificadora Atlántida,Panadería,Área Metropolitana,2024-07-23
+CLI-033,La Espiga Tacuarembó,Panadería,Interior,2024-10-11
+CLI-034,Pizzería Maroñas,Pizzería,Montevideo ,2024-10-12
+CLI-035,Panadería Montes,Panadería,Área Metropolitana,2024-10-16
+CLI-036,Panadería Lezica,Panadería,Montevideo,2024-11-16
+CLI-037,La Espiga Ciudad Vieja,Panadería,Montevideo,2024-11-29
+CLI-038,Trigo y Leña Aguada,Pizzería,Montevideo,2024-11-15
+CLI-039,Horno Paso Molino,Panadería,Montevideo,2024-07-25
+CLI-040,La Espiga Migues,Panadería,Área Metropolitana,2025-01-06
+CLI-041,Bollería Villa Muñoz,Panadería y Confitería,Montevideo,2024-10-26
+CLI-042,Masa Madre Dolores,Panadería,Interior,2024-09-02
+CLI-043,Pizzería y Fainá Larrañaga,Pizzería,Montevideo,2024-09-18
+CLI-044,Panadería Salinas,Panadería,Área Metropolitana,2024-11-26
+CLI-045,La Espiga Tala,Panadería,Área Metropolitana,2024-12-13
+CLI-045,La Espiga Tala,Panadería,Área Metropolitana,2024-12-13
+CLI-046,Masa Madre Punta Carretas,Panadería,Montevideo,2024-12-03
+CLI-047,La Espiga Lagomar,Panadería,AREA METROPOLITANA ,2024-09-30
+CLI-048,Confitería Capurro,Panadería y Confitería,Montevideo,2024-11-04
+CLI-049,Panadería Flor de Maroñas,Panadería,Montevideo,2024-07-27
+CLI-050,Panificadora San Ramón,Panadería,Área Metropolitana,2024-09-21
+CLI-051,Masa Madre Nuevo París,Panadería,Montevideo,23/12/2024
+CLI-052,Masa Madre Pocitos,Panadería,Montevideo,2024-09-09
+CLI-053,Confitería Barros Blancos,Panadería y Confitería,Área Metropolitana,2024-12-09
+CLI-054,Confitería Carrasco Norte,Panadería y Confitería,Montevideo,2024-12-30
+CLI-055,Panadería Cerro,Panadería,Montevideo,2024-10-08
+CLI-056,Confitería Flor de Maroñas Central,Panadería y Confitería,Montevideo,2025-01-07
+CLI-057,Pizzería y Fainá Manga,Pizzería,Montevideo,2024-11-05
+CLI-058,Pizzería y Fainá Mercado Modelo,Pizzería,Montevideo,2024-12-20
+CLI-059, Pizzería y Fainá Punta Rieles,Pizzería,Montevideo,2024-08-06
+CLI-060,Horno Santa Lucía,Panadería,Área Metropolitana,2024-12-14
+CLI-061,Pizzería Cerrillos,Pizzería,Área Metropolitana,2026-01-07
+CLI-062,Pizzería Paysandú Tradición,Pizzería,Interior,19/01/2026
+CLI-063,Horno Tacuarembó,Panadería,Interior,2026-02-03
+CLI-064,Panadería Castillos,Panadería,Interior,21/01/2026
+CLI-065,Confitería Ituzaingó,Panadería y Confitería,MONTEVIDEO,2026-03-13
+CLI-066,La Espiga Ecilda Paullier,Panadería,Interior,2026-02-27
+CLI-067,Confitería Paysandú Plaza,Panadería y Confitería,Interior,2026-01-10
+CLI-068,Bollería Atlántida,Panadería y Confitería,Área Metropolitana,2026-01-07
+CLI-069,Bollería Castillos,Panadería y Confitería,Interior,03/02/2026
+CLI-070,Panadería Maldonado,Panadería,interior,2026-03-11
+CLI-071,Masa Madre Montes,Panadería,Área Metropolitana,2026-02-02
+CLI-072,Masa Madre Piedras Blancas,Panadería,MONTEVIDEO,2026-01-12
+CLI-073,Panadería Tacuarembó,Panadería,Interior,2026-01-07
+CLI-073,Panadería Tacuarembó,Panadería,Interior,2026-01-07
+CLI-074,Panificadora Castillos,Panadería,Interior,2026-01-29
+CLI-075,Bollería Prado,Panadería y Confitería,Montevideo,2026-01-19
+CLI-076,Masa Madre Sayago,Panadería,Montevideo,28/01/2026
+CLI-077,Bollería Dolores,Panadería y Confitería,Interior,13/03/2026
+CLI-078,Masa Madre Tacuarembó,Panadería,Interior,2026-03-02
+CLI-079,Horno Castillos,Panadería,Interior,2026-01-05
+CLI-080,La Espiga La Comercial,Panadería,Montevideo,2026-03-16
+CLI-081,Confitería Tala,Panadería y Confitería,AREA METROPOLITANA ,2026-01-08
+CLI-082,La Espiga Dolores,Panadería,Interior,2026-03-23
+CLI-083,La Espiga Parque Batlle,Panadería,Montevideo,2026-01-19
+CLI-084,Trigo y Leña Parque Rodó,Pizzería,Montevideo,2026-02-03
+CLI-085,Confitería Empalme Olmos,Panadería y Confitería,Área Metropolitana,2026-03-18
+CLI-086,Confitería Maroñas,Panadería y Confitería,Montevideo,10/03/2026
+CLI-087,Pizzería Soca,Pizzería,Área Metropolitana,2026-02-23
+CLI-088, La Espiga Río Branco Central,Panadería,Interior,2026-03-23
+CLI-089,Panificadora Barros Blancos,Panadería,Área Metropolitana,17/02/2026
+CLI-090,Panificadora Maldonado,Panadería,Interior,2026-02-10
+CLI-091,Bollería Ecilda Paullier,Panadería y Confitería,Interior,2026-01-09
+CLI-092,Confitería Colón,Panadería y Confitería,Montevideo ,2026-03-05
+CLI-093,Bollería Tacuarembó,Panadería y Confitería,Interior,2026-03-09
+CLI-094,Pizzería Progreso,Pizzería,Área Metropolitana,2026-01-06
+CLI-095,Confitería Playa Pascual,Panadería y Confitería,Área Metropolitana,2026-01-27
+CLI-096,Masa Madre Casavalle,Panadería,Montevideo ,2026-02-23
+CLI-097,Masa Madre Buceo,Panadería,montevideo,2026-03-23
+CLI-098,Horno Pando,Panadería,Área Metropolitana,2026-02-26
+CLI-099,Pizzería Parque del Plata,Pizzería,Area Metropolitana,2026-02-24
+CLI-100,Trigo y Leña Delta del Tigre,Pizzería,Área Metropolitana,2026-01-02
+CLI-101,Pizzería Marindia,Pizzería,Área Metropolitana,21/03/2026
+CLI-102,Horno San Bautista,Panadería,Área Metropolitana,2026-01-31
+CLI-103,Masa Madre La Paz,Panadería,Área Metropolitana,2026-01-23
+CLI-104,La Espiga Castillos,Panadería,Interior,06/02/2026
+CLI-105,Panificadora La Blanqueada,Panadería,Montevideo,2026-03-23
+CLI-106,La Espiga Pinamar,Panadería,Área Metropolitana,2026-01-05
+CLI-106,La Espiga Pinamar,Panadería,Área Metropolitana,2026-01-05
+CLI-107,Panificadora Dolores,Panadería,INTERIOR,2026-01-26
+CLI-108,Trigo y Leña Las Piedras,Pizzería,Área Metropolitana,2026-01-06
+CLI-109,Trigo y Leña El Pinar,Pizzería,Área Metropolitana,2026-03-02
+CLI-110,Masa Madre Maldonado,Panadería,Interior,2026-02-23
+CLI-111,Panadería Pocitos Del Sur,Panadería,Montevideo,2026-04-08
+CLI-112,Panadería Migues,Panadería,Área Metropolitana,2026-05-18
+CLI-113,Trigo y Leña Costa Azul,Pizzería,Área Metropolitana,2026-05-06
+CLI-114,Bollería Shangrilá,Panadería y Confitería,Área Metropolitana,2026-04-27
+CLI-115,Horno Bella Vista,Panadería,Montevideo,2026-04-03
+CLI-116,Confitería Salinas,Panadería y Confitería,Área Metropolitana,23/05/2026
+CLI-117, Masa Madre Tala,Panadería,Área Metropolitana,2026-04-18
+CLI-118,La Espiga La Floresta,Panadería,Área Metropolitana,18/05/2026
+CLI-119,La Espiga Cordón,Panadería,Montevideo ,2026-05-09
+CLI-120,Pizzería Maldonado,Pizzería,Interior,2026-06-13
+CLI-121,Bollería Empalme Olmos,Panadería y Confitería,Área Metropolitana,16/04/2026
+CLI-122,Masa Madre San Ramón,Panadería,Área Metropolitana,2026-04-27
+CLI-123,Masa Madre Soca,Panadería,Área Metropolitana,2026-04-20
+CLI-124,Masa Madre Castillos,Panadería,Interior,2026-05-20
+CLI-125,Panificadora Bolívar,Panadería,Montevideo,25/04/2026
+CLI-126,Horno Ecilda Paullier,Panadería,interior,2026-04-03
+CLI-127,Pizzería y Fainá Prado,Pizzería,Montevideo,2026-05-04
+CLI-128,Pizzería y Fainá Sayago,Pizzería,Montevideo ,2026-05-08
+CLI-129,Trigo y Leña Jacinto Vera,Pizzería,Montevideo,2026-06-10
+CLI-130,La Espiga Progreso,Panadería,Área Metropolitana,2026-06-10
+CLI-131,Masa Madre Ecilda Paullier,Panadería,Interior,2026-05-11
+CLI-132,Confitería Paysandú Avenida,Panadería y Confitería,Interior,2026-05-21
+CLI-133,Horno Conciliación,Panadería,Montevideo,2026-04-23
+CLI-134,La Espiga Sarandí Grande Tradición,Panadería,Interior,18/04/2026
+CLI-135,Panadería Parque del Plata,Panadería,Área Metropolitana,13/06/2026
+CLI-136,La Espiga Parque Rodó,Panadería,Montevideo,2026-04-23
+CLI-137,Pizzería y Fainá Belvedere,Pizzería,Montevideo,2026-06-09
+CLI-138,Trigo y Leña Tacuarembó,Pizzería,Interior,04/04/2026
+CLI-139,Panadería Cerrito,Panadería,Montevideo,2026-04-09
+CLI-139,Panadería Cerrito,Panadería,Montevideo,2026-04-09
+CLI-140,Pizzería y Fainá Lezica,Pizzería,Montevideo,2026-05-06
+CLI-141,La Espiga Ciudad del Plata,Panadería,área metropolitana,2026-04-01
+CLI-142,Confitería Aguada,Panadería y Confitería,Montevideo ,16/05/2026
+CLI-143,Trigo y Leña Aguas Corrientes Del Sur,Pizzería,Area Metropolitana,2026-04-24
+CLI-144,Panificadora Sarandí Grande Central,Panadería,Interior,22/04/2026
+CLI-145,La Espiga El Pinar,Panadería,Área Metropolitana,2026-05-14
+CLI-146, Pizzería Ecilda Paullier,Pizzería,Interior,2026-04-01
+CLI-147,Pizzería y Fainá Neptunia,Pizzería,Área Metropolitana,13/06/2026
+CLI-148,Confitería Tacuarembó,Panadería y Confitería,Interior,2026-05-01
+CLI-149,Masa Madre Costa Azul,Panadería,Área Metropolitana,2026-05-22
+CLI-150,La Espiga Paso Molino Tradición,Panadería,Montevideo,15/04/2026
+CLI-151,Panadería Sauce,Panadería,Área Metropolitana,2026-06-03
+CLI-152,Panificadora Paysandú Central,Panadería,Interior,2026-05-20
+CLI-153,Bollería Tala,Panadería y Confitería,Área Metropolitana,2026-04-15
+CLI-154,Confitería La Floresta,Panadería y Confitería,Área Metropolitana,2026-05-07
+CLI-155,Horno Maldonado,Panadería,Interior,01/06/2026
+CLI-156,Pizzería y Fainá Pocitos,Pizzería,Montevideo,2026-06-01
+CLI-157,Confitería La Blanqueada,Panadería y Confitería,Montevideo,2026-05-16
+CLI-158,La Espiga Río Branco Tradición,Panadería,INTERIOR,2026-05-13
+CLI-159,Trigo y Leña Cerro,Pizzería,Montevideo,2026-04-06
+CLI-160,Trigo y Leña Solymar,Pizzería,Área Metropolitana,2026-04-02
+CLI-161,Masa Madre Barros Blancos,Panadería,Área Metropolitana,2026-06-06
+CLI-162,Pizzería y Fainá Nuevo París Estación,Pizzería,Montevideo,2026-04-14
+CLI-163,La Espiga Punta Rieles,Panadería,MONTEVIDEO,2026-05-12
+CLI-164,Pizzería y Fainá La Blanqueada Avenida,Pizzería,Montevideo,2026-05-01
+CLI-165,Masa Madre Unión,Panadería,Montevideo,2026-05-11
+CLI-166,Confitería Brazo Oriental,Panadería y Confitería,Montevideo,2026-06-08
+CLI-167,Horno Paysandú Del Sur,Panadería,Interior,2026-06-08
+CLI-168,Pizzería y Fainá Tacuarembó,Pizzería,Interior,2026-04-02
+CLI-169,Bollería Ituzaingó,Panadería y Confitería,montevideo,2026-05-18
+CLI-170,Pizzería y Fainá Pando,Pizzería,AREA METROPOLITANA ,2026-04-17
+CLI-171,Panadería Ecilda Paullier,Panadería,interior,2026-05-11
+CLI-172,Masa Madre Tres Cruces,Panadería,Montevideo,2026-06-02
+CLI-173,Bollería Palermo,Panadería y Confitería,Montevideo,24/04/2026
+CLI-174,Pizzería y Fainá Sarandí Grande Tradición,Pizzería,Interior,2026-05-22
+CLI-175, La Espiga Aires Puros,Panadería,Montevideo,2026-05-26
+CLI-176,Panificadora Piedras Blancas,Panadería,Montevideo,2026-04-29
+CLI-176,Panificadora Piedras Blancas,Panadería,Montevideo,2026-04-29
+CLI-177,Bollería Ciudad del Plata,Panadería y Confitería,Área Metropolitana,2026-05-14
+CLI-178,Masa Madre Río Branco Estación,Panadería,Interior,2026-05-29
+CLI-179,Confitería Montes,Panadería y Confitería,Área Metropolitana,11/05/2026
+CLI-180,Panificadora Las Piedras,Panadería,Área Metropolitana,2026-04-20
+CLI-181,Horno El Pinar,Panadería,Área Metropolitana,06/04/2026
+CLI-182,La Espiga Suárez,Panadería,Área Metropolitana,2026-04-28
+CLI-183,Masa Madre Malvín Norte,Panadería,Montevideo,2026-05-02
+CLI-184,Pizzería y Fainá Sarandí Grande Central,Pizzería,Interior,09/06/2026
+CLI-185,Trigo y Leña Pan de Azúcar Norte,Pizzería,Interior,22/05/2026
+CLI-186,Confitería Centro,Panadería y Confitería,MONTEVIDEO,2026-06-12
+CLI-187,Masa Madre Sauce,Panadería,Área Metropolitana,2026-07-09
+CLI-188,Panadería Río Branco Avenida,Panadería,Interior,2026-06-05
+CLI-189,Masa Madre San Bautista Esquina,Panadería,Área Metropolitana,2026-06-22
+CLI-190,Pizzería La Floresta,Pizzería,Área Metropolitana,02/06/2026
+CLI-191,Panificadora Cerrito,Panadería,Montevideo,2026-06-16
+CLI-192,Horno Dolores,Panadería,Interior,2026-06-15
+CLI-193,Bollería Río Branco Norte,Panadería y Confitería,Interior,2026-06-23
+CLI-194,Confitería San Ramón,Panadería y Confitería,Área Metropolitana,2026-06-25
+CLI-195,Panificadora Soca,Panadería,Área Metropolitana,2026-06-29
+CLI-196,Pizzería Colón,Pizzería,MONTEVIDEO,2026-07-01
+CLI-197,Panadería Barros Blancos,Panadería,Área Metropolitana,2026-07-08
+CLI-198,Bollería Río Branco Tradición,Panadería y Confitería,INTERIOR,2026-06-18
+CLI-199,Trigo y Leña Sarandí Grande Del Sur,Pizzería,Interior,2026-06-02
+CLI-200,Panificadora Casavalle,Panadería,Montevideo,2026-06-13
+CLI-201,Pizzería Aguada Norte,Pizzería,Montevideo,2026-07-04
+CLI-202,Pizzería y Fainá Punta Carretas,Pizzería,Montevideo,10/07/2026
+CLI-203,Masa Madre Salinas Plaza,Panadería,Área Metropolitana,2026-07-10
+CLI-204, Confitería Sarandí Grande Avenida,Panadería y Confitería,INTERIOR,2026-06-24
+CLI-205,Trigo y Leña Cerrillos,Pizzería,Área Metropolitana,2026-06-11
+CLI-205,Trigo y Leña Cerrillos,Pizzería,Área Metropolitana,2026-06-11
+CLI-206,Trigo y Leña Villa Española,Pizzería,Montevideo,2026-06-30
+CLI-207,Confitería Parque del Plata,Panadería y Confitería,Área Metropolitana,2026-07-06
+CLI-208,Panificadora Río Branco Central,Panadería,Interior,2026-07-03
+CLI-209,Pizzería Sarandí Grande Norte,Pizzería,Interior,08/06/2026
+CLI-210,Horno Carrasco Norte,Panadería,Montevideo,2026-07-09
+CLI-211,Pizzería Cerro,Pizzería,Montevideo,2026-06-05
+CLI-212,Pizzería Dolores,Pizzería,Interior,2026-06-22
+CLI-213,Bollería Manga,Panadería y Confitería,Montevideo,2026-06-19
+CLI-214,Masa Madre Mercado Modelo,Panadería,Montevideo,2026-06-22
+CLI-215,Masa Madre Pan de Azúcar Del Sur,Panadería,Interior,2026-07-04
+CLI-216,Pizzería Las Piedras,Pizzería,AREA METROPOLITANA ,2026-07-03
+CLI-217,Masa Madre Paysandú Norte,Panadería,Interior,2026-06-30
+CLI-218,Pizzería y Fainá Brazo Oriental,Pizzería,Montevideo,2026-06-22
+CLI-219,Confitería Neptunia,Panadería y Confitería,Área Metropolitana,2026-06-15
+CLI-220,Panadería Punta Gorda,Panadería,Montevideo,2026-07-07
+CLI-PRUEBA-25,Cliente Prueba Sistema,Panadería,Montevideo,15/02/2025
+CLI-PRUEBA-26,Cliente Prueba Canelones,Pizzería,Area Metropolitana,05/04/2026

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "DistribuidoraSQL"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "da64fc35-6cf5-5e31-8772-fd18183a3c91"
+  }
+}

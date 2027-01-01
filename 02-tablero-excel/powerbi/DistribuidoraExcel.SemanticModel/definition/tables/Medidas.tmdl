@@ -1,0 +1,268 @@
+table Medidas
+	lineageTag: 91f43852-3917-57a7-8492-fcdddc19a475
+
+	/// Venta neta en pesos uruguayos, impuestos incluidos.
+	measure 'Venta' = SUM ( Pedidos[venta] )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Base
+		lineageTag: 7a4609bb-d503-5b38-b556-dc288fec77f0
+
+	/// Costo neto de mercadería vendida.
+	measure 'Costo de mercadería' = SUM ( Pedidos[costo] )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Base
+		lineageTag: eb2ff704-b6e6-5f82-b7d6-4f12e45a91b3
+
+	/// Venta neta menos costo de mercadería.
+	measure 'Margen comercial' = [Venta] - [Costo de mercadería]
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Base
+		lineageTag: dcff3b00-2848-53b2-9908-ee0a150a5bc3
+
+	/// Costo del primer viaje según zona.
+	measure 'Flete base' = SUM ( Pedidos[flete_base] )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Base
+		lineageTag: d7592354-a796-56b8-95d1-faa28b01db00
+
+	/// Viajes adicionales más recargo de re-armado por entregas parciales.
+	measure 'Costo de re-despacho' = SUM ( Pedidos[costo_redespacho] )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Base
+		lineageTag: 6a6eb186-0f9a-57df-a4c2-829dfdc0750a
+
+	/// Costo total de expedición.
+	measure 'Flete + re-despacho' = [Flete base] + [Costo de re-despacho]
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Base
+		lineageTag: 42308bb6-bb55-5498-954e-562ac890727d
+
+	/// Margen neto después de expedición (Queda + Flete base + Costo de re-despacho = Margen comercial).
+	measure 'Queda' = [Margen comercial] - [Flete base] - [Costo de re-despacho]
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Base
+		lineageTag: 078c31b6-4aff-5993-82e1-dd48ae1f5725
+
+	/// Margen comercial sobre venta.
+	measure 'Margen %' = IF ( NOT ISBLANK ( [Venta] ), DIVIDE ( [Margen comercial], [Venta], 0 ) )
+		formatString: 0.0%
+		displayFolder: Base
+		lineageTag: 299f0048-00e2-5e15-aa31-2f09fc11e27e
+
+	/// Margen neto post-expedición sobre venta.
+	measure 'Queda %' = IF ( NOT ISBLANK ( [Venta] ), DIVIDE ( [Queda], [Venta], 0 ) )
+		formatString: 0.0%
+		displayFolder: Base
+		lineageTag: ad05d75d-6ded-5bef-8d3b-9a7df2bad2c4
+
+	/// Cantidad de pedidos despachados.
+	measure 'Pedidos' = DISTINCTCOUNT ( Pedidos[nro_pedido] )
+		formatString: #,0
+		displayFolder: Expedición
+		lineageTag: 824ceeab-f95c-53cd-96e3-393ab4407959
+
+	/// Pedidos entregados completos y en fecha prometida.
+	measure 'Pedidos OTIF' = CALCULATE ( [Pedidos], KEEPFILTERS ( Pedidos[es_otif] = TRUE () ) )
+		formatString: #,0
+		displayFolder: Expedición
+		lineageTag: b2b6048d-2b5e-5432-8d49-31691f0d054d
+
+	/// Porcentaje de pedidos completos y a tiempo.
+	measure 'OTIF %' = IF ( NOT ISBLANK ( [Pedidos] ), DIVIDE ( COALESCE ( [Pedidos OTIF], 0 ), [Pedidos], 0 ) )
+		formatString: 0.0%
+		displayFolder: Expedición
+		lineageTag: b6fdd24e-f290-54a9-a897-c93714992005
+
+	/// Pedidos que requirieron más de un remito.
+	measure 'Entregas parciales' = CALCULATE ( [Pedidos], KEEPFILTERS ( Pedidos[es_parcial] = TRUE () ) )
+		formatString: #,0
+		displayFolder: Expedición
+		lineageTag: 2be969c5-e3d6-516b-bdff-5f5160c41272
+
+	/// Porcentaje de pedidos con entrega parcial.
+	measure '% entregas parciales' = IF ( NOT ISBLANK ( [Pedidos] ), DIVIDE ( COALESCE ( [Entregas parciales], 0 ), [Pedidos], 0 ) )
+		formatString: 0.0%
+		displayFolder: Expedición
+		lineageTag: a3114d01-32a0-54f2-a064-532a7b13607f
+
+	/// Pedidos tomados desde las 15:00.
+	measure 'Pedidos post-15' = CALCULATE ( [Pedidos], KEEPFILTERS ( Pedidos[post_15] = TRUE () ) )
+		formatString: #,0
+		displayFolder: Expedición
+		lineageTag: 7df077ed-dc1f-5d4b-aa4d-d5721d1e3487
+
+	/// Pedidos tomados desde las 15:00 prometidos para el día hábil siguiente.
+	measure 'Pedidos post-15 fuera de regla' = CALCULATE ( [Pedidos], KEEPFILTERS ( Pedidos[post_15_fuera_regla] = TRUE () ) )
+		formatString: #,0
+		displayFolder: Expedición
+		lineageTag: 22be90d6-1372-5ad8-b50e-f7cf1ba93007
+
+	/// Porcentaje de pedidos post-15:00 prometidos a 24 h fuera de regla.
+	measure '% post-15 fuera de regla' = IF ( NOT ISBLANK ( [Pedidos post-15] ), DIVIDE ( COALESCE ( [Pedidos post-15 fuera de regla], 0 ), [Pedidos post-15], 0 ) )
+		formatString: 0.0%
+		displayFolder: Expedición
+		lineageTag: 5b75cd04-ddaf-52cc-b25b-7f9a6e9fa77f
+
+	/// Promedio mensual del costo de re-despacho en el período filtrado.
+	measure 'Costo re-despacho por mes' = DIVIDE ( [Costo de re-despacho], DISTINCTCOUNT ( Pedidos[mes] ), 0 )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Simulador
+		lineageTag: b08de6e5-a6e9-5e0f-9217-72dfeeba68b1
+
+	/// Ahorro mensual directo estimado si se reduce ese porcentaje de re-despachos.
+	measure 'Ahorro por mes' =
+			VAR Parte = SELECTEDVALUE ( Simulador[Valor], 50 ) / 100
+			RETURN
+			    Parte * [Costo re-despacho por mes]
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Simulador
+		lineageTag: fb495086-6cfd-5ed7-9a63-73b856df738c
+
+	/// Clientes distintos con al menos un pedido en el período.
+	measure 'Clientes activos' = DISTINCTCOUNT ( Pedidos[cod_cliente] )
+		formatString: #,0
+		displayFolder: Comercial
+		lineageTag: f7fe6b5b-023f-51cf-a147-896962974974
+
+	/// Clientes con fecha de evento hasta el 16/11 (ventana completa de 45 días).
+	measure 'Clientes evaluables 45d' = CALCULATE ( COUNTROWS ( RetencionClientes ), KEEPFILTERS ( RetencionClientes[evaluable_45d] = TRUE () ) )
+		formatString: #,0
+		displayFolder: Retención
+		lineageTag: 23703f06-0b23-5c58-af5c-97a4f7d96687
+
+	/// Clientes evaluables que no volvieron a pedir en los 45 días posteriores al evento.
+	measure 'Clientes que abandonan 45d' = CALCULATE ( COUNTROWS ( RetencionClientes ), KEEPFILTERS ( RetencionClientes[evaluable_45d] = TRUE () ), KEEPFILTERS ( RetencionClientes[dejo_de_pedir_45d] = TRUE () ) )
+		formatString: #,0
+		displayFolder: Retención
+		lineageTag: 8b27aa50-dba8-5367-9dda-890972f6776a
+
+	/// Porcentaje de clientes que dejan de pedir en los 45 días siguientes.
+	measure '% abandono 45d' = IF ( NOT ISBLANK ( [Clientes evaluables 45d] ), DIVIDE ( COALESCE ( [Clientes que abandonan 45d], 0 ), [Clientes evaluables 45d], 0 ) )
+		formatString: 0.0%
+		displayFolder: Retención
+		lineageTag: 01ac8ed2-c4e1-59e5-b404-789b4824592f
+
+	/// Tasa de abandono a 45 días entre clientes con 2 o más entregas parciales.
+	measure '% abandono 45d (2+ parciales)' = CALCULATE ( [% abandono 45d], KEEPFILTERS ( RetencionClientes[tramo_parciales] = "2 o más parciales" ) )
+		formatString: 0.0%
+		displayFolder: Retención
+		lineageTag: 1f9f07cf-8842-5a09-8a81-a597a219cebb
+
+	/// Tasa de abandono a 45 días entre clientes sin entregas parciales.
+	measure '% abandono 45d (0 parciales)' = CALCULATE ( [% abandono 45d], KEEPFILTERS ( RetencionClientes[tramo_parciales] = "0 parciales" ) )
+		formatString: 0.0%
+		displayFolder: Retención
+		lineageTag: 54c60262-be06-5733-b620-5bc93b7e7648
+
+	measure 'Venta (o cero)' = COALESCE ( [Venta], 0 )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Tarjetas
+		lineageTag: 39643a20-ccc6-52ee-bdcb-f1ea58d84106
+
+	measure 'Margen comercial (o cero)' = COALESCE ( [Margen comercial], 0 )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Tarjetas
+		lineageTag: 9316a6dd-6310-593f-ac3c-d821c0b82d8e
+
+	measure 'Flete + re-despacho (o cero)' = COALESCE ( [Flete + re-despacho], 0 )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Tarjetas
+		lineageTag: cb5a50ab-b9c5-5e0a-a2f3-2aeff5ffe657
+
+	measure 'Queda (o cero)' = COALESCE ( [Queda], 0 )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Tarjetas
+		lineageTag: ac17c976-5a64-5b33-ad57-17079fe1722c
+
+	measure 'Pedidos (o cero)' = COALESCE ( [Pedidos], 0 )
+		formatString: #,0
+		displayFolder: Tarjetas
+		lineageTag: 44126314-7404-5a01-84c9-9b545623c9f9
+
+	measure 'Entregas parciales (o cero)' = COALESCE ( [Entregas parciales], 0 )
+		formatString: #,0
+		displayFolder: Tarjetas
+		lineageTag: 2cfdd068-1c39-50e0-836e-f28420d9ba2d
+
+	measure 'Costo de re-despacho (o cero)' = COALESCE ( [Costo de re-despacho], 0 )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Tarjetas
+		lineageTag: 6fc2f5c3-109a-5bdd-b51b-2924e11cc1dd
+
+	measure 'Pedidos post-15 fuera de regla (o cero)' = COALESCE ( [Pedidos post-15 fuera de regla], 0 )
+		formatString: #,0
+		displayFolder: Tarjetas
+		lineageTag: a9239335-0f4b-5d56-a22f-2dee18bc7d2f
+
+	measure 'Ahorro por mes (o cero)' = COALESCE ( [Ahorro por mes], 0 )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Tarjetas
+		lineageTag: 7aa8000d-f518-5cc6-aa91-12b4803c16a1
+
+	measure 'Clientes activos (o cero)' = COALESCE ( [Clientes activos], 0 )
+		formatString: #,0
+		displayFolder: Tarjetas
+		lineageTag: 4d65aad8-e368-5307-addb-ac096557a6a8
+
+	measure 'OTIF % (tarjeta)' = IF ( ISBLANK ( [Pedidos] ), "Sin pedidos", FORMAT ( COALESCE ( [OTIF %], 0 ), "0.0%", "es-ES" ) )
+		displayFolder: Tarjetas
+		lineageTag: baafec71-ab43-50c5-a83f-b0dc2b0c8500
+
+	measure 'Margen % (tarjeta)' = IF ( ISBLANK ( [Venta] ), "Sin ventas", FORMAT ( COALESCE ( [Margen %], 0 ), "0.0%", "es-ES" ) )
+		displayFolder: Tarjetas
+		lineageTag: 93230bd4-783d-5acb-bebd-fefc11087767
+
+	measure '% abandono 45d (2+ parciales) (tarjeta)' = IF ( ISBLANK ( [% abandono 45d (2+ parciales)] ), "Sin evaluables", FORMAT ( [% abandono 45d (2+ parciales)], "0.0%", "es-ES" ) )
+		displayFolder: Tarjetas
+		lineageTag: b2b4cab9-43f5-5315-8eda-2eb8ceab6ff6
+
+	measure 'Texto venta' = IF ( ISBLANK ( [Pedidos] ), "sin pedidos en el filtro", FORMAT ( [Pedidos], "#,0", "es-ES" ) & " pedidos en el período" )
+		displayFolder: Formato
+		lineageTag: f9ef2da4-0741-55f0-a221-fffc6ed28a2b
+
+	measure 'Texto margen' = IF ( ISBLANK ( [Venta] ), "sin ventas", FORMAT ( [Margen %], "0.0%", "es-ES" ) & " sobre venta" )
+		displayFolder: Formato
+		lineageTag: a4c60b62-630a-5625-97f6-c34d6fcfa4d5
+
+	measure 'Texto flete' = IF ( ISBLANK ( [Costo de re-despacho] ), "sin re-despachos", "re-despacho: " & FORMAT ( COALESCE ( [Costo de re-despacho], 0 ), "$ #,0;-$ #,0;$ 0", "es-ES" ) )
+		displayFolder: Formato
+		lineageTag: 6aa85a0c-8be3-590b-af87-dca499a637fa
+
+	measure 'Texto queda' = IF ( ISBLANK ( [Venta] ), "sin ventas", FORMAT ( [Queda %], "0.0%", "es-ES" ) & " de la venta" )
+		displayFolder: Formato
+		lineageTag: c939d38d-5ad9-5e70-a7b7-c4ace64f9b44
+
+	measure 'Texto otif' = IF ( ISBLANK ( [Pedidos] ), "sin pedidos", FORMAT ( COALESCE ( [Pedidos OTIF], 0 ), "#,0", "es-ES" ) & " completos a tiempo" )
+		displayFolder: Formato
+		lineageTag: d679cf6f-3082-589f-8a86-59f6ffd710ca
+
+	measure 'Texto parciales' = IF ( ISBLANK ( [Pedidos] ), "sin pedidos", FORMAT ( [% entregas parciales], "0.0%", "es-ES" ) & " de los pedidos" )
+		displayFolder: Formato
+		lineageTag: 8c819283-c7e5-5b2a-9fd5-ad07957b1552
+
+	measure 'Texto post-15' = IF ( ISBLANK ( [Pedidos post-15] ), "sin pedidos post-15", FORMAT ( [% post-15 fuera de regla], "0.0%", "es-ES" ) & " de los post-15:00" )
+		displayFolder: Formato
+		lineageTag: c119498f-6737-5405-a47b-f363be7762dc
+
+	measure 'Texto ahorro' = "en promedio el re-despacho cuesta " & FORMAT ( [Costo re-despacho por mes], "$ #,0;-$ #,0;$ 0", "es-ES" ) & " / mes"
+		displayFolder: Formato
+		lineageTag: 6c1f129b-4877-54b5-a8af-eef6d8e2dc1e
+
+	measure 'Texto abandono 45d' = IF ( ISBLANK ( [% abandono 45d (0 parciales)] ), "sin base con 0 parciales", "vs. " & FORMAT ( [% abandono 45d (0 parciales)], "0.0%", "es-ES" ) & " con 0 parciales (0/8)" )
+		displayFolder: Formato
+		lineageTag: bc5a1228-07ed-5ad2-ba07-32fa24e7caef
+
+	column 'Columna'
+		dataType: int64
+		isHidden
+		lineageTag: 3a0c79f1-501e-5ec9-ad8b-8c6d5c3d1cee
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [x]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = calculated
+		mode: import
+		source = ROW ( "x", 0 )
+

@@ -1,0 +1,141 @@
+table LineasVenta
+	lineageTag: f74170a9-c80f-56a2-9507-a6b7a9e642c4
+
+	column 'nro_pedido'
+		dataType: string
+		isHidden
+		lineageTag: 666af932-6c77-5252-bffc-ac4ed257f1b7
+		summarizeBy: none
+		sourceColumn: nro_pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'nro_linea'
+		dataType: int64
+		isHidden
+		lineageTag: 03a40556-67ff-560d-82db-9eb70dca0ece
+		summarizeBy: none
+		sourceColumn: nro_linea
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fecha_pedido'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 38d0cf44-2ee4-5158-b77f-709387c687ea
+		summarizeBy: none
+		sourceColumn: fecha_pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'deposito'
+		dataType: string
+		lineageTag: 607f1233-2c03-58cf-b8c1-71d6f5675486
+		summarizeBy: none
+		sourceColumn: deposito
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'zona'
+		dataType: string
+		lineageTag: 0f2ca6af-53d0-50eb-8d68-d81c51dc977c
+		summarizeBy: none
+		sourceColumn: zona
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'vendedor'
+		dataType: string
+		lineageTag: 64ff677d-7711-5fb4-ab2b-a0dca23f04e1
+		summarizeBy: none
+		sourceColumn: vendedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'cod_cliente'
+		dataType: string
+		isHidden
+		lineageTag: 6f6e9974-a752-5d6a-8dab-6eac0521ec5b
+		summarizeBy: none
+		sourceColumn: cod_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'cod_producto'
+		dataType: string
+		isHidden
+		lineageTag: f97b0d56-e050-5e48-b5bd-3db3659b348f
+		summarizeBy: none
+		sourceColumn: cod_producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'cantidad'
+		dataType: int64
+		isHidden
+		lineageTag: 68f7ed9e-ef7c-5fb6-bf5b-b0e9bee0ac04
+		summarizeBy: none
+		sourceColumn: cantidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'precio_unitario'
+		dataType: double
+		isHidden
+		lineageTag: 41a41826-decc-5e6b-8c3f-95933de4cce1
+		summarizeBy: none
+		sourceColumn: precio_unitario
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'costo_unitario'
+		dataType: double
+		isHidden
+		lineageTag: de597c98-3fc4-5e1c-8349-55b1e664ae2b
+		summarizeBy: none
+		sourceColumn: costo_unitario
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'venta'
+		dataType: double
+		isHidden
+		lineageTag: c874480c-3100-5b2e-9571-4de5a5588538
+		summarizeBy: none
+		sourceColumn: venta
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'costo'
+		dataType: double
+		isHidden
+		lineageTag: a5293d8a-0504-59f0-ba51-2d921ea80fb7
+		summarizeBy: none
+		sourceColumn: costo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'margen_comercial'
+		dataType: double
+		isHidden
+		lineageTag: 2c4fe2aa-6787-5bbf-a5be-96ee2112da7a
+		summarizeBy: none
+		sourceColumn: margen_comercial
+
+		annotation SummarizationSetBy = Automatic
+
+	partition LineasVenta = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents(RutaPlanilla), null, true),
+				    Hoja = Origen{[Item = "Pedidos", Kind = "Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars = true]),
+				    Columnas = Table.SelectColumns(Encabezados, {"nro_pedido", "nro_linea", "fecha_pedido", "deposito", "zona", "vendedor", "cod_cliente", "cod_producto", "cantidad", "precio_unitario", "costo_unitario", "venta", "costo", "margen_comercial"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"nro_pedido", type text}, {"nro_linea", Int64.Type}, {"fecha_pedido", type date}, {"deposito", type text}, {"zona", type text}, {"vendedor", type text}, {"cod_cliente", type text}, {"cod_producto", type text}, {"cantidad", Int64.Type}, {"precio_unitario", type number}, {"costo_unitario", type number}, {"venta", type number}, {"costo", type number}, {"margen_comercial", type number}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

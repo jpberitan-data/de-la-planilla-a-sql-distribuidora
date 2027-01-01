@@ -1,0 +1,339 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "7522ce2df9386c940150",
+  "position": {
+    "x": 204,
+    "y": 510,
+    "z": 18,
+    "width": 640,
+    "height": 196,
+    "tabOrder": 18
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MejoraContinua"
+                    }
+                  },
+                  "Property": "deposito"
+                }
+              },
+              "queryRef": "MejoraContinua.deposito",
+              "nativeQueryRef": "deposito",
+              "displayName": "Depósito"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MejoraContinua"
+                    }
+                  },
+                  "Property": "periodo_antes"
+                }
+              },
+              "queryRef": "MejoraContinua.periodo_antes",
+              "nativeQueryRef": "periodo_antes",
+              "displayName": "Antes"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MejoraContinua"
+                    }
+                  },
+                  "Property": "periodo_despues"
+                }
+              },
+              "queryRef": "MejoraContinua.periodo_despues",
+              "nativeQueryRef": "periodo_despues",
+              "displayName": "Después"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "OTIF antes % (Lean)"
+                }
+              },
+              "queryRef": "Medidas.OTIF antes % (Lean)",
+              "nativeQueryRef": "OTIF antes % (Lean)",
+              "displayName": "OTIF ant."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "OTIF después % (Lean)"
+                }
+              },
+              "queryRef": "Medidas.OTIF después % (Lean)",
+              "nativeQueryRef": "OTIF después % (Lean)",
+              "displayName": "OTIF des."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Parciales antes % (Lean)"
+                }
+              },
+              "queryRef": "Medidas.Parciales antes % (Lean)",
+              "nativeQueryRef": "Parciales antes % (Lean)",
+              "displayName": "Parc. ant."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Parciales después % (Lean)"
+                }
+              },
+              "queryRef": "Medidas.Parciales después % (Lean)",
+              "nativeQueryRef": "Parciales después % (Lean)",
+              "displayName": "Parc. des."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Ahorro estimado en re-despachos"
+                }
+              },
+              "queryRef": "Medidas.Ahorro estimado en re-despachos",
+              "nativeQueryRef": "Ahorro estimado en re-despachos",
+              "displayName": "Ahorro est."
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Medidas"
+                  }
+                },
+                "Property": "Ahorro estimado en re-despachos"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "82D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "MejoraContinua.deposito"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "86D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "MejoraContinua.periodo_antes"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "104D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "MejoraContinua.periodo_despues"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "64D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.OTIF antes % (Lean)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "64D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.OTIF después % (Lean)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "62D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Parciales antes % (Lean)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "62D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Parciales después % (Lean)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "98D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Ahorro estimado en re-despachos"
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Antes vs. Después por depósito (ahorro = estimación directa de re-despachos)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Antes vs. Después por depósito (ahorro = estimación directa de re-despachos)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

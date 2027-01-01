@@ -1,0 +1,142 @@
+table LineasVenta
+	lineageTag: 341f1d92-f840-5127-a9d6-218f0b7f99b8
+
+	column 'nro_pedido'
+		dataType: string
+		isHidden
+		lineageTag: 58adee70-f25c-5343-b62a-4595e50239ee
+		summarizeBy: none
+		sourceColumn: nro_pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'nro_linea'
+		dataType: int64
+		isHidden
+		lineageTag: 4413fc47-3566-55db-a012-f26848220c37
+		summarizeBy: none
+		sourceColumn: nro_linea
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fecha_pedido'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 98bdcb1e-ff86-5bb0-8478-e9132eefa341
+		summarizeBy: none
+		sourceColumn: fecha_pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'deposito'
+		dataType: string
+		lineageTag: 0bc40696-67ed-5a4e-bfc4-372c10c13ab0
+		summarizeBy: none
+		sourceColumn: deposito
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'zona'
+		dataType: string
+		lineageTag: fbe2e881-a5bb-57f0-805d-a0311e418406
+		summarizeBy: none
+		sourceColumn: zona
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'vendedor'
+		dataType: string
+		lineageTag: 82f53a11-e8a2-5e36-810c-940ec91b666a
+		summarizeBy: none
+		sourceColumn: vendedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'cod_cliente'
+		dataType: string
+		isHidden
+		lineageTag: 5eb6ba68-08f4-50a1-a279-2a8c8d0cf497
+		summarizeBy: none
+		sourceColumn: cod_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'cod_producto'
+		dataType: string
+		isHidden
+		lineageTag: 5d77b842-58ab-5238-a728-0e98c3813cb4
+		summarizeBy: none
+		sourceColumn: cod_producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'cantidad'
+		dataType: int64
+		isHidden
+		lineageTag: cecb5590-e456-56c2-b39c-32fc83d3b640
+		summarizeBy: none
+		sourceColumn: cantidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'precio_unitario'
+		dataType: double
+		isHidden
+		lineageTag: a4b3e351-4dcd-57e7-bba7-3de4a87b8210
+		summarizeBy: none
+		sourceColumn: precio_unitario
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'costo_unitario'
+		dataType: double
+		isHidden
+		lineageTag: 3033f8bb-22d1-55e1-81cb-bbce2cace6d4
+		summarizeBy: none
+		sourceColumn: costo_unitario
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'venta'
+		dataType: double
+		isHidden
+		lineageTag: cce5b7a8-4976-5f66-b548-c4722dd0fdb3
+		summarizeBy: none
+		sourceColumn: venta
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'costo'
+		dataType: double
+		isHidden
+		lineageTag: 4d03d76a-89c6-5373-b2d5-71cb36211b6f
+		summarizeBy: none
+		sourceColumn: costo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'margen_comercial'
+		dataType: double
+		isHidden
+		lineageTag: 8030842b-b140-50b2-a61f-6195a5e4ed03
+		summarizeBy: none
+		sourceColumn: margen_comercial
+
+		annotation SummarizationSetBy = Automatic
+
+	partition LineasVenta = m
+		mode: import
+		source =
+				let
+				    Origen = GoogleBigQuery.Database([BillingProject = Proyecto]),
+				    Base = Origen{[Name = Proyecto]}[Data],
+				    Esquema = Base{[Name = "distribuidora", Kind = "Schema"]}[Data],
+				    Tabla = Esquema{[Name = "lineas_venta", Kind = "Table"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"nro_pedido", "nro_linea", "fecha_pedido", "deposito", "zona", "vendedor", "cod_cliente", "cod_producto", "cantidad", "precio_unitario", "costo_unitario", "venta", "costo", "margen_comercial"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"nro_pedido", type text}, {"nro_linea", Int64.Type}, {"fecha_pedido", type date}, {"deposito", type text}, {"zona", type text}, {"vendedor", type text}, {"cod_cliente", type text}, {"cod_producto", type text}, {"cantidad", Int64.Type}, {"precio_unitario", type number}, {"costo_unitario", type number}, {"venta", type number}, {"costo", type number}, {"margen_comercial", type number}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

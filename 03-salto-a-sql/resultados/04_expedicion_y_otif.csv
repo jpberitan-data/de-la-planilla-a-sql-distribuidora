@@ -1,0 +1,25 @@
+vista,deposito,etapa_lean,categoria,pedidos,entregas_parciales,parciales_pct,pedidos_otif,otif_pct,costo_redespacho,costo_redespacho_por_pedido,queda
+Franja 15:00 y regla,Montevideo,Antes del estándar,Antes de las 15:00 (24 h),656,30,4.57,593,90.40,20110.00,30.66,1280641.70
+Franja 15:00 y regla,Montevideo,Antes del estándar,Post-15:00 fuera de regla (24 h),264,167,63.26,87,32.95,117550.00,445.27,457030.00
+Franja 15:00 y regla,Montevideo,Antes del estándar,Post-15:00 en regla (48 h),47,6,12.77,41,87.23,4250.00,90.43,86925.60
+Franja 15:00 y regla,Montevideo,Después del estándar,Antes de las 15:00 (24 h),4980,115,2.31,4710,94.58,85890.00,17.25,13521801.15
+Franja 15:00 y regla,Montevideo,Después del estándar,Post-15:00 fuera de regla (24 h),117,42,35.90,69,58.97,29180.00,249.40,259040.44
+Franja 15:00 y regla,Montevideo,Después del estándar,Post-15:00 en regla (48 h),1743,120,6.88,1561,89.56,83970.00,48.18,4677520.81
+Franja 15:00 y regla,Canelones,Antes del estándar,Antes de las 15:00 (24 h),977,68,6.96,852,87.21,53560.00,54.82,2614446.73
+Franja 15:00 y regla,Canelones,Antes del estándar,Post-15:00 fuera de regla (24 h),550,287,52.18,251,45.64,217060.00,394.65,1284959.80
+Franja 15:00 y regla,Canelones,Antes del estándar,Post-15:00 en regla (48 h),112,8,7.14,97,86.61,6170.00,55.09,262161.05
+Franja 15:00 y regla,Canelones,Después del estándar,Antes de las 15:00 (24 h),1364,42,3.08,1279,93.77,31570.00,23.15,3890485.87
+Franja 15:00 y regla,Canelones,Después del estándar,Post-15:00 fuera de regla (24 h),65,27,41.54,37,56.92,19490.00,299.85,169347.89
+Franja 15:00 y regla,Canelones,Después del estándar,Post-15:00 en regla (48 h),807,57,7.06,721,89.34,43130.00,53.44,2298644.96
+Motivo de entrega parcial,Montevideo,Antes del estándar,Pedido post-15:00 sin stock armado,148,148,72.91,0,0.00,102260.00,690.95,205561.20
+Motivo de entrega parcial,Montevideo,Antes del estándar,Error de armado en depósito,35,35,17.24,0,0.00,24670.00,704.86,30296.90
+Motivo de entrega parcial,Montevideo,Antes del estándar,Faltante de proveedor,20,20,9.85,0,0.00,14980.00,749.00,31913.20
+Motivo de entrega parcial,Montevideo,Después del estándar,Pedido post-15:00 sin stock armado,67,67,24.19,0,0.00,46390.00,692.39,104325.74
+Motivo de entrega parcial,Montevideo,Después del estándar,Error de armado en depósito,75,75,27.08,0,0.00,52300.00,697.33,162192.57
+Motivo de entrega parcial,Montevideo,Después del estándar,Faltante de proveedor,135,135,48.74,0,0.00,100350.00,743.33,246211.17
+Motivo de entrega parcial,Canelones,Antes del estándar,Pedido post-15:00 sin stock armado,230,230,63.36,0,0.00,175900.00,764.78,467361.93
+Motivo de entrega parcial,Canelones,Antes del estándar,Error de armado en depósito,75,75,20.66,0,0.00,55110.00,734.80,127822.82
+Motivo de entrega parcial,Canelones,Antes del estándar,Faltante de proveedor,58,58,15.98,0,0.00,45780.00,789.31,94357.29
+Motivo de entrega parcial,Canelones,Después del estándar,Pedido post-15:00 sin stock armado,39,39,30.95,0,0.00,28770.00,737.69,76354.96
+Motivo de entrega parcial,Canelones,Después del estándar,Error de armado en depósito,26,26,20.63,0,0.00,20220.00,777.69,63790.85
+Motivo de entrega parcial,Canelones,Después del estándar,Faltante de proveedor,61,61,48.41,0,0.00,45200.00,740.98,135042.95

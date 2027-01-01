@@ -1,0 +1,153 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "d5703b8a1eca24d6dc6e",
+  "position": {
+    "x": 868,
+    "y": 276,
+    "z": 19,
+    "width": 378,
+    "height": 424,
+    "tabOrder": 19
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Lección Lean: estandarizar al escalar",
+                    "textStyle": {
+                      "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontSize": "12pt",
+                      "color": "#C7AB6E",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Jul 2025 · Montevideo (18 meses post-estándar): el corte 15:00 + checklist subió el OTIF de 74,6% a 92,7% (+18,1 pp) y bajó parciales de 21,0% a 4,0%.",
+                    "textStyle": {
+                      "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontSize": "10pt",
+                      "color": "#FFFAF4"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Abr 2026 · Apertura Canelones: el 2.º depósito arrancó sin estándar en 73,2% de OTIF y 22,1% de parciales (abr–jul 2026).",
+                    "textStyle": {
+                      "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontSize": "10pt",
+                      "color": "#FFFAF4"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Ago 2026 · Réplica en Canelones (5 meses): al instalar las reglas, el OTIF subió a 91,1% (+17,9 pp) y el re-despacho bajó de $ 168,9 a $ 42,1/pedido. Total combinado: +18,6 pp.",
+                    "textStyle": {
+                      "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontSize": "10pt",
+                      "color": "#FFFAF4"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Nota metodológica: el ahorro de $ 1.091.683 (1.528 entregas parciales evitadas en 18 meses MVD + 5 CAN) supone que sin estándar la tasa previa habría seguido igual y no monetiza retención de clientes (>45 d: 2/48 vs. 101/192).",
+                    "textStyle": {
+                      "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontSize": "10pt",
+                      "color": "#FFFAF4"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Lección Lean: estandarizar al escalar Jul 2025 · Montevideo (18 meses post-estándar): el corte 15:00 + checklist subió el OTIF de 74,6% a 92,7% (+18,1 pp) y bajó parciales de 21,0% a 4,0%. Abr 2026 · Apertura Canelones: el 2.º depósito arrancó sin estándar en 73,2% de OTIF y 22,1% de parciales (abr–jul 2026). Ago 2026 · Réplica en Canelones (5 meses): al instalar las reglas, el OTIF subió a 91,1% (+17,9 pp) y el re-despacho bajó de $ 168,9 a $ 42,1/pedido. Total combinado: +18,6 pp. Nota metodológica: el ahorro de $ 1.091.683 (1.528 entregas parciales evitadas en 18 meses MVD + 5 CAN) supone que sin estándar la tasa previa habría seguido igual y no monetiza retención de clientes (>45 d: 2/48 vs. 101/192).'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

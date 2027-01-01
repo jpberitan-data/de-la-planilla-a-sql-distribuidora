@@ -1,0 +1,230 @@
+table MejoraContinua
+	lineageTag: 748a493e-5a87-5951-823f-51e8b49fc1e7
+
+	column 'deposito'
+		dataType: string
+		lineageTag: f0135930-6bc0-5ada-abe3-9c643321fc3a
+		summarizeBy: none
+		sourceColumn: deposito
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fecha_estandar'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f0077b1a-ce76-5042-b243-bebcb81910b1
+		summarizeBy: none
+		sourceColumn: fecha_estandar
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'periodo_antes'
+		dataType: string
+		lineageTag: 0b5b9337-66ad-52e9-9d60-3096affdace4
+		summarizeBy: none
+		sourceColumn: periodo_antes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'periodo_despues'
+		dataType: string
+		lineageTag: ee0dd0be-cbf1-5294-92e5-754bf51e68f6
+		summarizeBy: none
+		sourceColumn: periodo_despues
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'pedidos_antes'
+		dataType: int64
+		isHidden
+		lineageTag: b623897d-16ab-5e41-90fb-85d2a7d256b8
+		summarizeBy: none
+		sourceColumn: pedidos_antes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'pedidos_despues'
+		dataType: int64
+		isHidden
+		lineageTag: ad38196c-713a-51cf-9bb0-26676f7c66c8
+		summarizeBy: none
+		sourceColumn: pedidos_despues
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'otif_antes_pct'
+		dataType: double
+		isHidden
+		lineageTag: 5ee467eb-0783-508b-a52f-ca0a60e4a389
+		summarizeBy: none
+		sourceColumn: otif_antes_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'otif_despues_pct'
+		dataType: double
+		isHidden
+		lineageTag: 72667fc0-eb1a-5310-a762-58ec0a9cd0d2
+		summarizeBy: none
+		sourceColumn: otif_despues_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'mejora_otif_pp'
+		dataType: double
+		isHidden
+		lineageTag: f4652ccb-4a79-5b8c-9af0-72d27f45f906
+		summarizeBy: none
+		sourceColumn: mejora_otif_pp
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'parciales_antes'
+		dataType: int64
+		isHidden
+		lineageTag: 5d7f5f8a-42dc-53c3-965e-0eac7a261a93
+		summarizeBy: none
+		sourceColumn: parciales_antes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'parciales_despues'
+		dataType: int64
+		isHidden
+		lineageTag: ce0196e0-a4b7-5b24-ad73-3237655e702c
+		summarizeBy: none
+		sourceColumn: parciales_despues
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'parciales_antes_pct'
+		dataType: double
+		isHidden
+		lineageTag: dba3c14b-07ca-5350-be38-f3a256867c74
+		summarizeBy: none
+		sourceColumn: parciales_antes_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'parciales_despues_pct'
+		dataType: double
+		isHidden
+		lineageTag: e933fcdf-d98c-5c65-9af6-40ccd000ce6a
+		summarizeBy: none
+		sourceColumn: parciales_despues_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'reduccion_parciales_pp'
+		dataType: double
+		isHidden
+		lineageTag: d96f0df3-301f-51d1-850c-5144f093001a
+		summarizeBy: none
+		sourceColumn: reduccion_parciales_pp
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'post_15_fuera_regla_antes_pct'
+		dataType: double
+		isHidden
+		lineageTag: 157d08f6-0240-5980-9ae1-f514a5c155f3
+		summarizeBy: none
+		sourceColumn: post_15_fuera_regla_antes_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'post_15_fuera_regla_despues_pct'
+		dataType: double
+		isHidden
+		lineageTag: b0901540-2845-5dd9-a636-8db7a60c3578
+		summarizeBy: none
+		sourceColumn: post_15_fuera_regla_despues_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'costo_redespacho_antes'
+		dataType: double
+		isHidden
+		lineageTag: adceb871-06c6-56f3-afb8-c836566fcf03
+		summarizeBy: none
+		sourceColumn: costo_redespacho_antes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'costo_redespacho_despues'
+		dataType: double
+		isHidden
+		lineageTag: fce63ed5-d996-5a4d-8d87-e220d61c1f46
+		summarizeBy: none
+		sourceColumn: costo_redespacho_despues
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'costo_redespacho_por_pedido_antes'
+		dataType: double
+		isHidden
+		lineageTag: 307fa843-7dfb-5c44-8b23-77045f2a4f37
+		summarizeBy: none
+		sourceColumn: costo_redespacho_por_pedido_antes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'costo_redespacho_por_pedido_despues'
+		dataType: double
+		isHidden
+		lineageTag: 4b794da2-309d-57cb-b53d-c6b15446473c
+		summarizeBy: none
+		sourceColumn: costo_redespacho_por_pedido_despues
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'costo_medio_redespacho_parcial_antes'
+		dataType: double
+		isHidden
+		lineageTag: aeb27af0-8914-56e6-89d9-6660bf3349e5
+		summarizeBy: none
+		sourceColumn: costo_medio_redespacho_parcial_antes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'parciales_evitados_estimados'
+		dataType: double
+		isHidden
+		lineageTag: 247685b9-5866-5685-958e-ad10eee65406
+		summarizeBy: none
+		sourceColumn: parciales_evitados_estimados
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ahorro_estimado_redespacho'
+		dataType: double
+		isHidden
+		lineageTag: e468cbe6-d033-5bab-a958-0b96fb0758bb
+		summarizeBy: none
+		sourceColumn: ahorro_estimado_redespacho
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'nota_estimacion'
+		dataType: string
+		lineageTag: 9326d278-1ac8-5e02-8128-1e56298e8c79
+		summarizeBy: none
+		sourceColumn: nota_estimacion
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MejoraContinua = m
+		mode: import
+		source =
+				let
+				    Origen = GoogleBigQuery.Database([BillingProject = Proyecto]),
+				    Base = Origen{[Name = Proyecto]}[Data],
+				    Esquema = Base{[Name = "distribuidora", Kind = "Schema"]}[Data],
+				    Tabla = Esquema{[Name = "mejora_continua", Kind = "Table"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"deposito", "fecha_estandar", "periodo_antes", "periodo_despues", "pedidos_antes", "pedidos_despues", "otif_antes_pct", "otif_despues_pct", "mejora_otif_pp", "parciales_antes", "parciales_despues", "parciales_antes_pct", "parciales_despues_pct", "reduccion_parciales_pp", "post_15_fuera_regla_antes_pct", "post_15_fuera_regla_despues_pct", "costo_redespacho_antes", "costo_redespacho_despues", "costo_redespacho_por_pedido_antes", "costo_redespacho_por_pedido_despues", "costo_medio_redespacho_parcial_antes", "parciales_evitados_estimados", "ahorro_estimado_redespacho", "nota_estimacion"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"deposito", type text}, {"fecha_estandar", type date}, {"periodo_antes", type text}, {"periodo_despues", type text}, {"pedidos_antes", Int64.Type}, {"pedidos_despues", Int64.Type}, {"otif_antes_pct", type number}, {"otif_despues_pct", type number}, {"mejora_otif_pp", type number}, {"parciales_antes", Int64.Type}, {"parciales_despues", Int64.Type}, {"parciales_antes_pct", type number}, {"parciales_despues_pct", type number}, {"reduccion_parciales_pp", type number}, {"post_15_fuera_regla_antes_pct", type number}, {"post_15_fuera_regla_despues_pct", type number}, {"costo_redespacho_antes", type number}, {"costo_redespacho_despues", type number}, {"costo_redespacho_por_pedido_antes", type number}, {"costo_redespacho_por_pedido_despues", type number}, {"costo_medio_redespacho_parcial_antes", type number}, {"parciales_evitados_estimados", type number}, {"ahorro_estimado_redespacho", type number}, {"nota_estimacion", type text}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

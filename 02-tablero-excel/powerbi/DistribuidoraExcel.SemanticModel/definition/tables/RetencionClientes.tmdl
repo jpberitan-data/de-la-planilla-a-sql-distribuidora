@@ -1,0 +1,138 @@
+table RetencionClientes
+	lineageTag: 56b07e4d-5c8b-5f82-a4ef-5d813bd7a903
+
+	column 'anio'
+		dataType: int64
+		lineageTag: 8dc6bf08-00b5-5fbe-bdab-568653a30ca7
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'cod_cliente'
+		dataType: string
+		isHidden
+		lineageTag: 1642d055-a908-5f03-8343-d8bf7886b5ea
+		summarizeBy: none
+		sourceColumn: cod_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'nombre_cliente'
+		dataType: string
+		lineageTag: dbb6ddb6-0bba-5d3e-aea9-a6d2c77f1850
+		summarizeBy: none
+		sourceColumn: nombre_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'zona'
+		dataType: string
+		lineageTag: 81e0d3f9-db80-5864-adb0-8e2e053b3560
+		summarizeBy: none
+		sourceColumn: zona
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'deposito_principal'
+		dataType: string
+		lineageTag: 6a429603-1994-56d2-b1c4-fb1fbb5e4661
+		summarizeBy: none
+		sourceColumn: deposito_principal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'pedidos_anio'
+		dataType: int64
+		lineageTag: 706f58e4-92a5-5c2f-a94c-4afa15d5e62f
+		summarizeBy: none
+		sourceColumn: pedidos_anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'parciales_anio'
+		dataType: int64
+		lineageTag: d609f6d3-cfd2-5be3-b482-80e697bfc909
+		summarizeBy: none
+		sourceColumn: parciales_anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'tramo_parciales'
+		dataType: string
+		lineageTag: 2e21d10d-fac5-535b-a331-90591f869ece
+		summarizeBy: none
+		sourceColumn: tramo_parciales
+		sortByColumn: 'orden_tramo'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'orden_tramo'
+		dataType: int64
+		isHidden
+		lineageTag: 0fd93dda-03cd-53e5-927b-aa9458de0c78
+		summarizeBy: none
+		sourceColumn: orden_tramo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fecha_evento'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: e01b5b48-7c59-561e-a026-b70ccadd1d3a
+		summarizeBy: none
+		sourceColumn: fecha_evento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'evaluable_45d'
+		dataType: boolean
+		isHidden
+		lineageTag: 273a6983-b0f7-55a4-aa7a-305b87cbafab
+		summarizeBy: none
+		sourceColumn: evaluable_45d
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'reordeno_45d'
+		dataType: boolean
+		isHidden
+		lineageTag: 505c5709-a1e1-5e77-9341-1b280701aa2d
+		summarizeBy: none
+		sourceColumn: reordeno_45d
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'dejo_de_pedir_45d'
+		dataType: boolean
+		isHidden
+		lineageTag: 9d256d9f-a437-5c7a-ab57-53d2975e8f1a
+		summarizeBy: none
+		sourceColumn: dejo_de_pedir_45d
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RetencionClientes = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents(RutaPlanilla), null, true),
+				    Hoja = Origen{[Item = "Despachos", Kind = "Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars = true]),
+				    Base = Table.TransformColumnTypes(Table.SelectColumns(Encabezados, {"nro_pedido", "fecha_pedido", "deposito", "zona", "cod_cliente", "nombre_cliente", "es_parcial"}), {{"nro_pedido", type text}, {"fecha_pedido", type date}, {"deposito", type text}, {"zona", type text}, {"cod_cliente", type text}, {"nombre_cliente", type text}, {"es_parcial", type text}}),
+				    Agrupado = Table.Group(Base, {"cod_cliente", "nombre_cliente", "zona"}, {{"deposito_principal", each List.First([deposito]), type text}, {"pedidos_anio", each Table.RowCount(_), Int64.Type}, {"parciales_anio", each Table.RowCount(Table.SelectRows(_, (r) => r[es_parcial] = "SI")), Int64.Type}, {"Datos", each Table.Sort(_, {{"fecha_pedido", Order.Ascending}, {"nro_pedido", Order.Ascending}}), type table}}),
+				    ConAnio = Table.AddColumn(Agrupado, "anio", each 2025, Int64.Type),
+				    ConTramo = Table.AddColumn(ConAnio, "tramo_parciales", each if [parciales_anio] >= 2 then "2 o más parciales" else if [parciales_anio] = 1 then "1 parcial" else "0 parciales", type text),
+				    ConOrden = Table.AddColumn(ConTramo, "orden_tramo", each if [parciales_anio] >= 2 then 3 else if [parciales_anio] = 1 then 2 else 1, Int64.Type),
+				    ConEvento = Table.AddColumn(ConOrden, "fecha_evento", each let Parcs = Table.SelectRows([Datos], (r) => r[es_parcial] = "SI"), FechasP = Parcs[fecha_pedido], FechasT = [Datos][fecha_pedido] in if [parciales_anio] >= 2 then FechasP{1} else if [parciales_anio] = 1 then FechasP{0} else if [pedidos_anio] >= 2 then FechasT{1} else FechasT{0}, type date),
+				    ConEvaluable = Table.AddColumn(ConEvento, "evaluable_45d", each [fecha_evento] <= #date(2025, 11, 16) and ([parciales_anio] > 0 or [pedidos_anio] >= 2), type logical),
+				    ConReordeno = Table.AddColumn(ConEvaluable, "reordeno_45d", each if not [evaluable_45d] then null else let Ev = [fecha_evento], Lim = Date.AddDays(Ev, 45), Post = Table.SelectRows([Datos], (r) => r[fecha_pedido] > Ev and r[fecha_pedido] <= Lim) in Table.RowCount(Post) > 0, type logical),
+				    ConDejo = Table.AddColumn(ConReordeno, "dejo_de_pedir_45d", each if not [evaluable_45d] then null else not [reordeno_45d], type logical),
+				    SinDatos = Table.RemoveColumns(ConDejo, {"Datos"}),
+				    Tipos = Table.TransformColumnTypes(SinDatos, {{"anio", Int64.Type}, {"cod_cliente", type text}, {"nombre_cliente", type text}, {"zona", type text}, {"deposito_principal", type text}, {"pedidos_anio", Int64.Type}, {"parciales_anio", Int64.Type}, {"tramo_parciales", type text}, {"orden_tramo", Int64.Type}, {"fecha_evento", type date}, {"evaluable_45d", type logical}, {"reordeno_45d", type logical}, {"dejo_de_pedir_45d", type logical}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

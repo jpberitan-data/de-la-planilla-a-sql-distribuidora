@@ -1,0 +1,12 @@
+relationship df3491fb-8e2d-55e4-aef4-37583173bd71
+	fromColumn: Pedidos.fecha_pedido
+	toColumn: Calendario.Date
+
+relationship d531aadb-e1c0-5fcb-95fc-26ad04fcee70
+	fromColumn: LineasVenta.fecha_pedido
+	toColumn: Calendario.Date
+
+relationship 11863ffe-6af2-573a-8a08-7a06be69515c
+	fromColumn: LineasVenta.cod_producto
+	toColumn: Productos.cod_producto
+
